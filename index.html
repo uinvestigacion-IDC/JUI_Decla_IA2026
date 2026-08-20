@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Declaración de Uso de IA — IDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --surface:#f7f7f5; --ink:#1c1c1e; --muted:#6c6c6a;
+  --line:#e7e7e4; --line-strong:#d6d6d2;
+  --idc-blue:#0072b9; --idc-orange:#f3a100; --idc-gray:#555553;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 1px 2px rgba(20,20,25,.04), 0 8px 30px rgba(20,20,25,.06);
+  --font-display:'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-body:'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Tema por especialidad — valor por defecto: azul IDC */
+  --accent:#0072b9; --accent-ink:#005a92; --accent-soft:#eef6fb;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--surface); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+/* nunca condensar ni escalar tipografía */
+*{font-stretch:normal}
+.wrap{max-width:940px; margin:0 auto; padding:0 18px 80px}
+
+/* ---------- Masthead ---------- */
+.masthead{
+  position:sticky; top:0; z-index:40; background:rgba(255,255,255,.95);
+  backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid var(--line);
+}
+.masthead-inner{max-width:940px; margin:0 auto; padding:13px 18px 11px;
+  display:flex; align-items:center; gap:15px}
+.mast-logo{height:38px; width:auto; display:block; flex:none}
+.mast-rule{width:1px; align-self:stretch; margin:3px 0; background:var(--line-strong); flex:none}
+.mast-titles{min-width:0}
+.mast-org{
+  margin:0; font-family:var(--font-mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.09em; text-transform:uppercase; color:var(--idc-gray); line-height:1.3;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.mast-titles h1{
+  font-family:var(--font-display); font-weight:700; font-size:clamp(19px,2.7vw,26px);
+  margin:3px 0 0; letter-spacing:-.015em; line-height:1.14; color:var(--ink);
+}
+.mast-sub{margin:5px 0 0; font-size:12.5px; color:var(--idc-gray); line-height:1.35;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.mast-sub .doc-tag{
+  font-family:var(--font-mono); font-size:11px; font-weight:500; letter-spacing:.02em;
+  color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:2px 9px;
+}
+@media (max-width:620px){
+  .masthead-inner{gap:10px; padding:10px 14px 9px}
+  .mast-logo{height:26px}
+  .mast-org{font-size:9px; letter-spacing:.05em}
+  .mast-titles h1{font-size:16px; line-height:1.2; margin-top:2px}
+  .mast-sub{font-size:11px; gap:6px; margin-top:4px}
+  .mast-sub .doc-tag{font-size:10px; padding:1px 7px}
+}
+@media (max-width:520px){
+  .mast-sub .txt{display:none}
+  .intro{padding:16px 16px}
+  .intro li,.intro > p{font-size:13px}
+}
+.brandbar{height:4px; background:linear-gradient(90deg,var(--accent),var(--accent) 60%,transparent);
+  transition:background .35s ease}
+
+/* ---------- Especialidad tabs ---------- */
+.spec-tabs{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+  margin:22px 0 6px;
+}
+.spec-tab{
+  --c:var(--idc-blue);
+  appearance:none; cursor:pointer; text-align:left;
+  background:var(--paper); color:var(--ink);
+  border:1.5px solid var(--line-strong); border-radius:var(--radius);
+  padding:12px 13px; font-family:var(--font-body); transition:.18s ease;
+  display:flex; flex-direction:column; gap:6px; min-height:74px;
+}
+.spec-tab:hover{border-color:var(--c)}
+.spec-tab .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.spec-tab .lbl{font-weight:600; font-size:14px; line-height:1.15}
+.spec-tab .sub{font-family:var(--font-mono); font-size:10.5px; color:var(--muted); letter-spacing:.02em}
+.spec-tab[aria-selected="true"]{
+  background:var(--c); border-color:var(--c); color:#fff; box-shadow:var(--shadow);
+}
+.spec-tab[aria-selected="true"] .dot{background:#fff}
+.spec-tab[aria-selected="true"] .sub{color:rgba(255,255,255,.85)}
+.spec-hint{font-size:12.5px; color:var(--muted); margin:2px 2px 18px}
+
+/* ---------- Stepper ---------- */
+.stepper{
+  display:flex; gap:6px; overflow-x:auto; padding:6px 2px 12px; margin:0 -2px 8px;
+  scrollbar-width:thin; position:sticky; top:71px; z-index:30;
+  background:linear-gradient(var(--surface) 78%, transparent);
+}
+.step-tab{
+  appearance:none; cursor:pointer; white-space:nowrap; flex:none;
+  background:var(--paper); border:1.5px solid var(--line); color:var(--muted);
+  border-radius:999px; padding:7px 13px 7px 10px; font-size:13px; font-weight:500;
+  font-family:var(--font-body); display:inline-flex; align-items:center; gap:8px; transition:.16s;
+}
+.step-tab:hover{color:var(--ink); border-color:var(--line-strong)}
+.step-tab .n{
+  font-family:var(--font-mono); font-size:11px; font-weight:500;
+  width:20px;height:20px;display:grid;place-items:center;border-radius:50%;
+  background:var(--surface); color:var(--muted); border:1px solid var(--line);
+}
+.step-tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.step-tab[aria-selected="true"] .n{background:rgba(255,255,255,.22); color:#fff; border-color:transparent}
+.step-tab.done .n{background:var(--accent-soft); color:var(--accent-ink); border-color:transparent}
+.step-tab.done .n::after{content:"✓"}
+.step-tab.done .n .num{display:none}
+
+/* ---------- Introduccion (responsabilidad y etica) ---------- */
+.intro{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow); margin:22px 0 4px}
+.intro h2{font-family:var(--font-display); font-weight:700; font-size:17px; margin:0 0 2px; letter-spacing:-.01em}
+.intro .eyebrow{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent-ink); font-weight:500}
+.intro > p{margin:10px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink); max-width:76ch}
+.intro ul{margin:12px 0 0; padding:0; list-style:none}
+.intro li{position:relative; padding:0 0 0 22px; margin:0 0 8px; font-size:13.5px; line-height:1.55; max-width:76ch}
+.intro li:last-child{margin-bottom:0}
+.intro li::before{content:""; position:absolute; left:4px; top:8px; width:7px; height:7px;
+  border-radius:2px; background:var(--accent)}
+.intro li b{font-weight:600}
+.intro .norm{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--muted); line-height:1.55}
+
+/* ---------- Guias por campo ---------- */
+.guide{margin:8px 0 0; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface)}
+.guide > summary{cursor:pointer; list-style:none; padding:8px 12px; font-size:12.5px;
+  font-weight:600; color:var(--accent-ink); display:flex; align-items:center; gap:8px}
+.guide > summary::-webkit-details-marker{display:none}
+.guide > summary::before{content:"?"; flex:none; width:16px; height:16px; border-radius:50%;
+  background:var(--accent); color:#fff; font-family:var(--font-mono); font-size:11px;
+  line-height:16px; text-align:center; font-weight:500}
+.guide[open] > summary{border-bottom:1px solid var(--line)}
+.guide .g-body{padding:11px 12px 12px}
+.guide .g-q{margin:0; font-size:12.5px; line-height:1.5}
+.guide .g-q b{font-weight:600}
+.guide .g-e{margin:9px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted);
+  border-left:2px solid var(--accent); padding-left:10px}
+.guide .g-e b{color:var(--accent-ink); font-weight:600}
+.guide code{font-family:var(--font-mono); font-size:11.5px; background:var(--paper);
+  border:1px solid var(--line); border-radius:4px; padding:1px 5px}
+
+/* ---------- Sello de verificacion ---------- */
+.seal{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-top:18px;
+  padding:18px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface)}
+.seal-preview{width:246px; flex:none; background:#fff; border:1px solid var(--line-strong);
+  border-radius:8px; padding:8px}
+.seal-preview canvas{display:block; width:100%; height:auto}
+.seal-meta{min-width:230px; flex:1}
+.seal-meta h4{margin:0 0 5px; font-family:var(--font-display); font-size:15px}
+.seal-meta p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.5}
+.seal-actions{display:flex; flex-wrap:wrap; gap:8px; margin:13px 0 0}
+.seal-tip{margin:11px 0 0 !important; padding-left:10px; border-left:2px solid var(--accent)}
+.seal-mode{display:inline-flex; border:1.5px solid var(--line-strong); border-radius:999px;
+  overflow:hidden; margin:2px 0 0}
+.seal-mode button{appearance:none; cursor:pointer; background:var(--paper); border:0;
+  color:var(--muted); font:inherit; font-size:12.5px; font-weight:600; padding:7px 15px; transition:.14s}
+.seal-mode button[aria-pressed="true"]{background:var(--accent); color:#fff}
+.seal-stats{margin:10px 0 0 !important; font-family:var(--font-mono); font-size:11px;
+  color:var(--accent-ink); line-height:1.5}
+#qrReader{margin-top:12px; background:var(--paper)}
+#qrReader textarea{min-height:64px; font-family:var(--font-mono); font-size:11.5px}
+.qr-out{margin:10px 0 0; padding:11px 12px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:11px; line-height:1.5;
+  white-space:pre-wrap; word-break:break-word; max-height:280px; overflow:auto}
+/* ---------- Botones de ejemplo ---------- */
+.demos{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line)}
+.demos h3{margin:0 0 3px; font-size:13.5px; font-weight:600}
+.demos p{margin:0 0 10px !important; font-size:12.5px; color:var(--muted)}
+.demo-row{display:flex; flex-wrap:wrap; gap:8px}
+.demo-btn{--c:var(--idc-blue); appearance:none; cursor:pointer; font:inherit; font-size:12.5px;
+  font-weight:600; color:var(--ink); background:var(--paper); border:1.5px solid var(--line-strong);
+  border-radius:999px; padding:8px 14px 8px 11px; display:inline-flex; align-items:center; gap:8px; transition:.16s}
+.demo-btn:hover{border-color:var(--c); color:var(--c)}
+.demo-btn i{width:10px; height:10px; border-radius:50%; background:var(--c); flex:none}
+
+/* ---------- Certificado (solo impresión) ---------- */
+.cert,.sealpage{display:none}
+.sealpage-in{text-align:center; padding-top:6mm}
+.sealpage-in h2{margin:0 0 2mm; font-family:var(--font-display); font-size:14pt}
+.sealpage-in p{margin:0 auto 6mm; max-width:130mm; font-size:9pt; color:#555553; line-height:1.5}
+.sealpage-in img{display:block; margin:0 auto; height:auto}
+.sealpage-in .cap{margin:6mm auto 0; font-size:8pt}
+.cert-frame{border:2.5px solid #141416; padding:0}
+.cert-bar{height:7mm; background:var(--accent)}
+.cert-body{padding:7mm 9mm 6mm}
+.cert-head{text-align:center; border-bottom:1px solid #d6d6d2; padding-bottom:3mm}
+.cert-logo{display:block; height:11mm; width:auto; margin:0 auto 2.5mm}
+.cert-org{margin:0; font-family:var(--font-mono); font-size:6.4pt; letter-spacing:.04em;
+  text-transform:uppercase; color:#555553; line-height:1.3}
+.cert-head h1{margin:1.5mm 0 0; font-family:var(--font-display); font-weight:700;
+  font-size:13.5pt; line-height:1.15; letter-spacing:-.01em}
+.cert-sub{margin:1.5mm 0 0; font-size:8.5pt; color:#555553}
+.cert-lead{margin:3.5mm 0 0; font-size:9.8pt; line-height:1.5; text-align:justify}
+.cert-lead b{font-weight:600}
+.cert-level{display:flex; align-items:stretch; gap:0; margin:4mm 0 0;
+  border:1.5px solid var(--accent); border-radius:3mm; overflow:hidden}
+.cert-level-num{background:var(--accent); color:#fff; padding:4mm 5mm; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; min-width:29mm}
+.cert-level-num span{font-family:var(--font-mono); font-size:8pt; letter-spacing:.14em; text-transform:uppercase}
+.cert-level-num b{font-family:var(--font-display); font-size:29pt; line-height:1; font-weight:700; margin-top:1mm}
+.cert-level-txt{padding:4mm 5mm; flex:1}
+.cert-level-txt h2{margin:0; font-family:var(--font-display); font-size:12.5pt; font-weight:700; color:var(--accent-ink)}
+.cert-level-txt p{margin:1.5mm 0 0; font-size:9pt; line-height:1.4}
+.cert-level-txt .cond{color:#555553; font-size:8.5pt}
+.cert-scale{display:grid; grid-template-columns:repeat(5,1fr); gap:1.5mm; margin:3mm 0 0}
+.cert-scale span{border:1px solid #d6d6d2; border-radius:1.5mm; padding:1.5mm 1.5mm; font-size:7pt;
+  line-height:1.25; color:#6c6c6a; text-align:center}
+.cert-scale span b{display:block; font-family:var(--font-mono); font-size:11pt; color:#141416}
+.cert-scale span.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink)}
+.cert-scale span.on b{color:var(--accent-ink)}
+.cert-cols{display:flex; gap:6mm; margin:3.5mm 0 0; align-items:flex-start}
+.cert-data{flex:1; margin:0; font-size:8.5pt}
+.cert-data div{display:flex; gap:3mm; padding:1.05mm 0; border-bottom:1px dotted #d6d6d2}
+.cert-data dt{flex:none; width:31mm; color:#6c6c6a; font-size:8pt}
+.cert-data dd{margin:0; flex:1; line-height:1.45}
+.cert-seal{flex:none; text-align:center}
+.cert-seal img{display:block; width:100%; height:auto}
+.cert-seal .chk{display:block; font-family:var(--font-mono); font-size:8pt; margin-top:1.5mm; color:var(--accent-ink)}
+.cert-seal .note{display:block; font-size:7pt; color:#6c6c6a; line-height:1.35; margin-top:1mm}
+.cert-sign{display:flex; justify-content:space-between; align-items:flex-end; gap:10mm; margin:5mm 0 0}
+.cert-sign .who{flex:1; max-width:80mm; text-align:center}
+.cert-sign .line{border-top:1px solid #141416; margin-bottom:2mm}
+.cert-sign p{margin:0; font-size:9pt; line-height:1.45}
+.cert-sign .rol{color:#6c6c6a; font-size:8pt}
+.cert-note{margin:4mm 0 0; padding-top:2mm; border-top:1px solid #d6d6d2;
+  font-size:7pt; color:#6c6c6a; line-height:1.45}
+
+.demo-banner{background:#fff8e6; border:1px solid #f0d38a; border-left:4px solid var(--idc-orange);
+  border-radius:var(--radius-sm); padding:12px 15px; margin:20px 0 0; font-size:13px; line-height:1.55}
+.demo-banner b{font-weight:700}
+@media (max-width:620px){.seal-preview{width:100%}}
+
+/* ---------- Panels / cards ---------- */
+.panel{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px 22px; box-shadow:var(--shadow)}
+.panel[hidden]{display:none}
+.panel-head{margin:0 0 4px}
+.panel-eyebrow{font-family:var(--font-mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent-ink); font-weight:500}
+.panel-title{font-family:var(--font-display); font-weight:700; font-size:20px; margin:4px 0 0; letter-spacing:-.01em}
+.panel-desc{color:var(--muted); font-size:13.5px; margin:8px 0 20px; max-width:64ch}
+
+/* ---------- Fields ---------- */
+.field{margin:0 0 16px}
+.field > label{display:block; font-weight:600; font-size:13.5px; margin:0 0 6px}
+.field .req{color:var(--accent-ink); font-weight:700}
+.field .help{color:var(--muted); font-size:12px; font-weight:400; margin-top:3px}
+input[type=text], input[type=date], textarea, select{
+  width:100%; font:inherit; color:var(--ink); background:var(--paper);
+  border:1.5px solid var(--line-strong); border-radius:var(--radius-sm);
+  padding:10px 12px; transition:.15s;
+}
+textarea{min-height:78px; resize:vertical; line-height:1.45}
+input:focus, textarea:focus, select:focus{outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 18px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+
+/* AIAS scale (signature) */
+.aias-scale{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:6px 0 4px}
+.aias-seg{
+  appearance:none; cursor:pointer; text-align:left; background:var(--paper);
+  border:1.5px solid var(--line-strong); border-radius:var(--radius-sm);
+  padding:11px 11px 12px; transition:.16s; display:flex; flex-direction:column; gap:4px; min-height:104px;
+}
+.aias-seg:hover{border-color:var(--accent)}
+.aias-seg .lvl{font-family:var(--font-mono); font-size:22px; font-weight:500; line-height:1; color:var(--muted)}
+.aias-seg .nm{font-size:11.5px; font-weight:600; line-height:1.15}
+.aias-seg[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.aias-seg[aria-pressed="true"] .lvl{color:#fff}
+@media (max-width:620px){.aias-scale{grid-template-columns:repeat(5,1fr); gap:5px}
+  .aias-seg{padding:8px 6px; min-height:88px}.aias-seg .lvl{font-size:17px}.aias-seg .nm{font-size:10px}}
+.aias-detail{background:var(--accent-soft); border:1px solid var(--line);
+  border-radius:var(--radius-sm); padding:12px 14px; margin-top:12px; font-size:13.5px}
+.aias-detail b{color:var(--accent-ink)}
+.aias-detail .cond{display:block; margin-top:5px; color:var(--muted); font-size:12.5px}
+
+/* Tabla de herramientas */
+.tool-row{display:grid; grid-template-columns:1.4fr 1fr .9fr auto; gap:10px; align-items:start; margin-bottom:10px}
+.tool-row input{margin:0}
+.tool-row .rm{appearance:none; cursor:pointer; background:var(--surface); border:1.5px solid var(--line-strong);
+  color:var(--muted); border-radius:var(--radius-sm); width:40px; height:42px; font-size:18px; line-height:1; transition:.15s}
+.tool-row .rm:hover{border-color:#c0392b; color:#c0392b}
+.tool-heads{display:grid; grid-template-columns:1.4fr 1fr .9fr 40px; gap:10px; margin-bottom:6px}
+.tool-heads span{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+@media (max-width:620px){.tool-heads{display:none}
+  .tool-row{grid-template-columns:1fr auto; grid-auto-flow:row; gap:8px; padding:12px; border:1px dashed var(--line-strong); border-radius:var(--radius-sm)}
+  .tool-row .rm{grid-column:2; grid-row:1}}
+.btn-add{appearance:none; cursor:pointer; background:var(--accent-soft); color:var(--accent-ink);
+  border:1.5px dashed var(--accent); border-radius:var(--radius-sm); padding:9px 14px; font:inherit; font-weight:600; font-size:13.5px; transition:.15s}
+.btn-add:hover{background:var(--paper)}
+
+/* Fase / actividad rows */
+.phase{border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 14px; margin-bottom:10px}
+.phase-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.phase-name{font-weight:600; font-size:14px}
+.toggle{display:inline-flex; border:1.5px solid var(--line-strong); border-radius:999px; overflow:hidden; flex:none}
+.toggle button{appearance:none; cursor:pointer; background:var(--paper); border:0; color:var(--muted);
+  font:inherit; font-size:12.5px; font-weight:600; padding:6px 15px; transition:.14s}
+.toggle button[aria-pressed="true"]{background:var(--accent); color:#fff}
+.phase textarea{margin-top:10px}
+.phase textarea[hidden]{display:none}
+.phase-body[hidden]{display:none}
+.phase-hint{margin:9px 0 0; font-size:12px; color:var(--muted); line-height:1.45}
+
+/* Declaración */
+.declbox{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 16px; margin:4px 0 18px}
+.declbox p{margin:0; font-size:14px; line-height:1.55}
+.check{display:flex; gap:11px; align-items:flex-start; margin:14px 0 4px; cursor:pointer}
+.check input{width:20px;height:20px; margin:1px 0 0; accent-color:var(--accent); flex:none; cursor:pointer}
+.check span{font-size:13.5px}
+
+/* Summary / export */
+.summary-sheet{border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface);
+  padding:16px 18px; font-size:13.5px; margin-bottom:18px}
+.sum-line{display:flex; gap:10px; padding:5px 0; border-bottom:1px dotted var(--line-strong)}
+.sum-line:last-child{border-bottom:0}
+.sum-k{flex:none; width:170px; color:var(--muted); font-size:12.5px}
+.sum-v{font-weight:500}
+.sum-v.empty{color:#c0392b; font-weight:400; font-style:italic}
+.completion{display:flex; align-items:center; gap:12px; margin:0 0 16px}
+.bar{flex:1; height:9px; border-radius:99px; background:var(--line); overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .4s ease}
+.completion .pct{font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-ink)}
+.actions{display:flex; flex-wrap:wrap; gap:9px; margin:6px 0 4px}
+.btn{appearance:none; cursor:pointer; font:inherit; font-weight:600; font-size:13.5px;
+  border-radius:var(--radius-sm); padding:10px 15px; transition:.16s; border:1.5px solid transparent; display:inline-flex; align-items:center; gap:8px}
+.btn-primary{background:var(--accent); color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{background:var(--paper); border-color:var(--line-strong); color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent-ink)}
+.qr-code{font-family:var(--font-mono); font-size:11px; color:var(--accent-ink); margin-top:8px; word-break:break-all}
+
+/* Nav prev/next */
+.pager{display:flex; justify-content:space-between; gap:10px; margin-top:20px}
+.pager .btn-ghost[disabled]{opacity:.4; cursor:not-allowed}
+
+/* Botón de ayuda de sección */
+.btn-help{appearance:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:600;
+  color:var(--accent-ink); background:var(--accent-soft); border:1px solid var(--accent);
+  border-radius:999px; padding:7px 14px; margin:0 0 16px; transition:.16s}
+.btn-help:hover{background:var(--paper)}
+
+/* Diálogo de significados */
+.modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:20px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute; inset:0; background:rgba(20,20,25,.42); backdrop-filter:blur(2px)}
+.modal-card{position:relative; background:var(--paper); border-radius:var(--radius);
+  box-shadow:0 20px 60px rgba(20,20,25,.28); width:min(760px,100%); max-height:88vh;
+  display:flex; flex-direction:column; overflow:hidden}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+  padding:20px 22px 14px; border-bottom:1px solid var(--line)}
+.modal-eyebrow{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent-ink); font-weight:500}
+.modal-head h2{margin:3px 0 0; font-family:var(--font-display); font-size:19px; font-weight:700; letter-spacing:-.01em}
+.modal-x{appearance:none; cursor:pointer; background:var(--surface); border:1px solid var(--line-strong);
+  border-radius:50%; width:32px; height:32px; font-size:19px; line-height:1; color:var(--muted); flex:none}
+.modal-x:hover{border-color:var(--ink); color:var(--ink)}
+.modal-tabs{display:flex; flex-wrap:wrap; gap:7px; padding:14px 22px 0}
+.modal-tabs button{--c:var(--idc-blue); appearance:none; cursor:pointer; font:inherit; font-size:12.5px;
+  font-weight:600; color:var(--ink); background:var(--paper); border:1.5px solid var(--line-strong);
+  border-radius:999px; padding:6px 13px 6px 10px; display:inline-flex; align-items:center; gap:7px; transition:.16s}
+.modal-tabs button i{width:9px; height:9px; border-radius:50%; background:var(--c); flex:none}
+.modal-tabs button[aria-pressed="true"]{border-color:var(--c); background:var(--accent-soft); color:var(--accent-ink)}
+.modal-body{overflow:auto; padding:16px 22px 6px}
+.mean-row{padding:12px 0; border-bottom:1px dotted var(--line-strong)}
+.mean-row:last-child{border-bottom:0}
+.mean-row h3{margin:0; font-size:14px; font-weight:600; display:flex; align-items:baseline; gap:8px}
+.mean-row h3 span{font-family:var(--font-mono); font-size:11px; color:var(--muted); font-weight:400}
+.mean-row .gen{margin:4px 0 0; font-size:13px; line-height:1.5; color:var(--ink)}
+.mean-row .car{margin:6px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted);
+  border-left:2px solid var(--accent); padding-left:10px}
+.modal-foot{display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 22px 18px; border-top:1px solid var(--line)}
+.modal-foot p{margin:0; font-size:12px; color:var(--muted); line-height:1.45; max-width:52ch}
+@media (max-width:620px){
+  .modal{padding:0}
+  .modal-card{border-radius:0; max-height:100vh; height:100%}
+  .modal-foot{flex-direction:column; align-items:stretch}
+}
+
+/* Autosave chip */
+.savechip{position:fixed; bottom:16px; left:50%; transform:translateX(-50%) translateY(24px);
+  background:var(--ink); color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px;
+  opacity:0; transition:.25s; z-index:60; box-shadow:var(--shadow); pointer-events:none}
+.savechip.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* Footer */
+.foot{margin-top:30px; padding-top:18px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:12px; line-height:1.6}
+.foot b{color:var(--idc-gray)}
+
+/* Print sheet */
+.print-only{display:none}
+@media print{
+  @page{margin:15mm}
+  body{background:#fff; font-size:11.5pt}
+  .masthead,.spec-tabs,.spec-hint,.stepper,.pager,.actions,.savechip,.no-print,.btn-add,.tool-row .rm,.guide,.modal{display:none !important}
+  .intro{border:1px solid #ccc; border-left:3px solid #666; box-shadow:none; padding:10px 12px; page-break-inside:avoid}
+  .intro h2{font-size:12pt}
+  .intro > p,.intro li{font-size:8.6pt; line-height:1.4; margin-bottom:5px}
+  .intro .norm{display:none}
+  .seal{border:0; padding:0; background:#fff; page-break-inside:avoid}
+  .seal-preview{width:58mm; border:0; padding:0}
+  .seal-tip,.seal-mode,.seal-stats,.demos,#qrReader{display:none}
+  .cert{display:block; page-break-after:always; page-break-inside:avoid}
+  .sealpage{display:block; page-break-after:always; page-break-inside:avoid}
+  .sealpage[hidden]{display:none !important}
+  .cert *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body.only-cert .print-head,body.only-cert .intro,body.only-cert .panel,
+  body.only-cert .foot,body.only-cert .demo-banner{display:none !important}
+  body.only-cert .sealpage[hidden] ~ *,body.only-cert .cert:last-of-type{page-break-after:auto}
+  body.only-cert .sealpage{page-break-after:auto}
+  .demo-banner{border:1px solid #999; background:#fff; page-break-inside:avoid}
+  .brandbar{display:none}
+  .wrap{max-width:100%; padding:0}
+  .panel{display:block !important; box-shadow:none; border:0; border-bottom:1px solid #ccc; border-radius:0; padding:0 0 16px; margin:0 0 16px; page-break-inside:avoid}
+  .panel[hidden]{display:block !important}
+  .print-only{display:block}
+  .print-head{display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--accent); padding-bottom:12px; margin-bottom:18px}
+  .print-head img{height:40px}
+  .print-head h2{font-family:var(--font-display); margin:0; font-size:15pt}
+  .print-head p{margin:2px 0 0; font-size:9pt; color:#555}
+  input,textarea,select{border:0; border-bottom:1px solid #999; border-radius:0; padding:2px 0}
+  .phase,.summary-sheet,.declbox,.aias-detail{border-color:#ccc; background:#fff}
+  .aias-seg[aria-pressed="true"],.toggle button[aria-pressed="true"],.step-tab[aria-selected="true"]{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <img src="Logo_IDC_tras.png" width="200" height="75" alt=""/>
+    <span class="mast-rule" aria-hidden="true"></span>
+    <div class="mast-titles">
+      <p class="mast-org">Jefatura de la Unidad de Investigación 2026</p>
+      <h1>Declaración de uso de IA generativa</h1>
+      <p class="mast-sub"><span class="doc-tag">Anexo 1</span><span class="txt">Reglamento de Uso de IA en Trabajos Académicos</span></p>
+    </div>
+  </div>
+  <div class="brandbar" id="brandbar"></div>
+</header>
+
+<main class="wrap">
+
+  <!-- Certificado (solo impresión) -->
+  <section class="cert" id="certSheet" aria-hidden="true"></section>
+
+  <section class="sealpage" id="sealPage" hidden aria-hidden="true"></section>
+
+  <!-- Print header (solo impresión) -->
+  <div class="print-only print-head">
+    <img id="printLogo" src="data:image/png;base64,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" alt="idc diseño &amp; comunicación · Instituto de Educación Superior Público">
+    <div>
+      <h2>Declaración de Uso de Inteligencia Artificial — Anexo 1</h2>
+      <p id="printSpec">Especialidad</p>
+    </div>
+  </div>
+
+  <!-- Introduccion: responsabilidad y etica -->
+  <section class="intro" aria-labelledby="introTitle">
+    <div class="eyebrow">Antes de completar</div>
+    <h2 id="introTitle">Responsabilidad y ética en la declaración</h2>
+    <p>Esta declaración forma parte del expediente del trabajo académico. Registra qué herramientas de inteligencia artificial generativa se usaron, en qué fases y con qué alcance.</p>
+    <ul>
+      <li><b>La autoría y la responsabilidad final son de quien firma.</b> El uso de IA generativa no traslada esa responsabilidad a la herramienta ni al docente.</li>
+      <li><b>Se declara todo uso</b>: texto, imagen, audio, video, código, traducción, corrección de estilo y búsqueda de fuentes, incluso cuando el resultado se reescribió después.</li>
+      <li><b>Todo contenido generado se verifica antes de incorporarlo</b>: citas, referencias, datos, cifras, imágenes y atribuciones. Los modelos generativos producen referencias inexistentes.</li>
+      <li><b>El nivel AIAS declarado debe coincidir con el autorizado</b> por el docente para la actividad. Los niveles 3, 4 y 5 exigen bitácora de prompts como anexo.</li>
+      <li><b>Los datos personales de terceros no se ingresan en las herramientas</b> sin consentimiento: nombres, imágenes, entrevistas y respuestas de encuestas.</li>
+      <li><b>Omitir o falsear información</b> en esta declaración se sanciona según el Reglamento de Uso de IA en Trabajos Académicos y el reglamento académico institucional.</li>
+    </ul>
+    <div class="demos no-print">
+      <h3>Ejemplos por especialidad</h3>
+      <p>Cargan una declaración ficticia completa en las secciones A a E, con su nivel AIAS, para revisar el formulario, el sello QR y el certificado. Reemplazan el borrador de esa especialidad.</p>
+      <div class="demo-row" id="demoRow"></div>
+    </div>
+    <p class="norm">Formato derivado del Anexo 1 del Reglamento de Uso de Inteligencia Artificial en Trabajos Académicos del IDC. Los datos se guardan únicamente en este navegador y no se envían a ningún servidor. Cada campo incluye una guía desplegable con la pregunta que debe responder y un ejemplo.</p>
+  </section>
+
+  <!-- Especialidad -->
+  <div class="spec-tabs" role="tablist" aria-label="Especialidad">
+    <button class="spec-tab" role="tab" data-spec="interiores" style="--c:#009c9d" aria-selected="false" tabindex="0">
+      <span class="dot"></span><span class="lbl">Diseño de Interiores</span><span class="sub">#009C9D</span>
+    </button>
+    <button class="spec-tab" role="tab" data-spec="publicitario" style="--c:#009ad3" aria-selected="false" tabindex="-1">
+      <span class="dot"></span><span class="lbl">Diseño Publicitario</span><span class="sub">#009AD3</span>
+    </button>
+    <button class="spec-tab" role="tab" data-spec="modas" style="--c:#e14a94" aria-selected="false" tabindex="-1">
+      <span class="dot"></span><span class="lbl">Diseño de Modas</span><span class="sub">#E14A94</span>
+    </button>
+    <button class="spec-tab" role="tab" data-spec="audiovisual" style="--c:#f3a20b" aria-selected="false" tabindex="-1">
+      <span class="dot"></span><span class="lbl">Comunicación Audiovisual</span><span class="sub">#F3A20B</span>
+    </button>
+  </div>
+  <p class="spec-hint">Cada especialidad conserva su propio borrador de forma independiente en este dispositivo.</p>
+
+  <!-- Stepper -->
+  <div class="stepper" role="tablist" aria-label="Secciones de la declaración" id="stepper">
+    <button class="step-tab" role="tab" data-step="0" aria-selected="true"><span class="n"><span class="num">1</span></span>Identificación</button>
+    <button class="step-tab" role="tab" data-step="1" aria-selected="false" tabindex="-1"><span class="n"><span class="num">2</span></span>A · Herramientas</button>
+    <button class="step-tab" role="tab" data-step="2" aria-selected="false" tabindex="-1"><span class="n"><span class="num">3</span></span>B · Fases</button>
+    <button class="step-tab" role="tab" data-step="3" aria-selected="false" tabindex="-1"><span class="n"><span class="num">4</span></span>C · Sin IA</button>
+    <button class="step-tab" role="tab" data-step="4" aria-selected="false" tabindex="-1"><span class="n"><span class="num">5</span></span>D · Verificación</button>
+    <button class="step-tab" role="tab" data-step="5" aria-selected="false" tabindex="-1"><span class="n"><span class="num">6</span></span>E · Firma</button>
+    <button class="step-tab" role="tab" data-step="6" aria-selected="false" tabindex="-1"><span class="n"><span class="num">7</span></span>Resumen</button>
+  </div>
+
+  <!-- 0 · Identificación -->
+  <section class="panel" role="tabpanel" data-panel="0" aria-label="Identificación">
+    <div class="panel-head">
+      <div class="panel-eyebrow">Datos generales</div>
+      <h2 class="panel-title">Identificación del trabajo</h2>
+    </div>
+    <p class="panel-desc">Registre el trabajo, su autoría y el nivel de la escala AIAS que corresponde al uso de IA declarado.</p>
+
+    <div class="field">
+      <label for="f_trabajo">Trabajo <span class="req">*</span></label>
+      <input type="text" id="f_trabajo" data-k="trabajo" autocomplete="off" placeholder="Título completo, tal como figura en la portada">
+      <span class="help">Escriba el título exacto del documento entregado, sin abreviar.</span>
+      <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+        <p class="g-q"><b>Responda:</b> ¿cómo se titula el documento que va a entregar y a qué entregable corresponde (informe, proyecto, portafolio, TSP)?</p>
+        <p class="g-e"><b>Ejemplo:</b> Rediseño del sistema de señalética del Mercado N.° 1 de Surquillo — Informe final del Proyecto Integrador.</p>
+      </div></details>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="f_autor">Autor(a) <span class="req">*</span></label>
+        <input type="text" id="f_autor" data-k="autor" autocomplete="name" placeholder="Nombres y apellidos completos">
+        <span class="help">Este nombre se imprime en el sello de verificación.</span>
+        <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+          <p class="g-q"><b>Responda:</b> ¿quién firma la declaración? Si el trabajo es grupal, use el orden de autoría de la portada y separe con punto y coma.</p>
+          <p class="g-e"><b>Ejemplo:</b> Quiroz Martínez, Mario Rafael; Ramírez Soto, Ana Lucía.</p>
+        </div></details>
+      </div>
+      <div class="field">
+        <label for="f_curso">Curso / Programa <span class="req">*</span></label>
+        <input type="text" id="f_curso" data-k="curso" autocomplete="off" placeholder="Unidad didáctica, curso o programa · ciclo">
+        <span class="help">Incluya el ciclo o el periodo académico.</span>
+        <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+          <p class="g-q"><b>Responda:</b> ¿en qué unidad didáctica se presentó el trabajo, en qué ciclo y periodo?</p>
+          <p class="g-e"><b>Ejemplo:</b> Proyecto Integrador V — VI ciclo — 2026-I.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Nivel AIAS declarado <span class="req">*</span></label>
+      <div class="aias-scale" role="group" aria-label="Nivel AIAS">
+        <button class="aias-seg" type="button" data-aias="1"><span class="lvl">1</span><span class="nm">Sin IA</span></button>
+        <button class="aias-seg" type="button" data-aias="2"><span class="lvl">2</span><span class="nm">Planificación asistida</span></button>
+        <button class="aias-seg" type="button" data-aias="3"><span class="lvl">3</span><span class="nm">Finalización asistida</span></button>
+        <button class="aias-seg" type="button" data-aias="4"><span class="lvl">4</span><span class="nm">IA completa</span></button>
+        <button class="aias-seg" type="button" data-aias="5"><span class="lvl">5</span><span class="nm">Exploración de IA</span></button>
+      </div>
+      <div class="aias-detail" id="aiasDetail" hidden></div>
+    </div>
+
+    <div class="pager"><span></span><button class="btn btn-ghost no-print" data-goto="1">Siguiente →</button></div>
+  </section>
+
+  <!-- 1 · A Herramientas -->
+  <section class="panel" role="tabpanel" data-panel="1" aria-label="Herramientas utilizadas" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Sección A</div><h2 class="panel-title">Herramientas utilizadas</h2></div>
+    <p class="panel-desc">Liste cada herramienta de IA empleada, con su versión o modelo y las fechas de uso.</p>
+    <div class="tool-heads"><span>Herramienta</span><span>Versión / Modelo</span><span>Fecha(s) de uso</span><span></span></div>
+    <div id="toolRows"></div>
+    <button class="btn-add no-print" id="addTool" type="button">+ Añadir herramienta</button>
+    <details class="guide"><summary>Cómo completar esta tabla</summary><div class="g-body">
+      <p class="g-q"><b>Responda por cada fila:</b> ¿qué herramienta usó, con qué versión o modelo (aparece en la interfaz o en el menú de la cuenta) y en qué fechas la usó? Registre una fila por herramienta, incluidas las de corrección de estilo, traducción, generación de imágenes y asistentes integrados en otros programas.</p>
+      <p class="g-e"><b>Ejemplos:</b><br>
+        <code>ChatGPT</code> · <code>GPT-4o</code> · <code>2026-03-04 a 2026-03-09</code><br>
+        <code>Adobe Firefly</code> · <code>Image 3</code> · <code>2026-03-11</code><br>
+        <code>DeepL</code> · <code>Traductor web</code> · <code>2026-03-12</code><br>
+        Si no usó ninguna herramienta, deje la tabla vacía y declare nivel AIAS 1.</p>
+    </div></details>
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="0">← Anterior</button><button class="btn btn-ghost no-print" data-goto="2">Siguiente →</button></div>
+  </section>
+
+  <!-- 2 · B Fases -->
+  <section class="panel" role="tabpanel" data-panel="2" aria-label="Descripción por fase" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Sección B</div><h2 class="panel-title">Descripción desagregada por fase</h2></div>
+    <p class="panel-desc">Indique en qué fases se usó IA y describa el uso concreto en cada una.</p>
+    <button class="btn-help no-print" type="button" id="btnPhaseMean">¿Qué significa cada fase en mi carrera?</button>
+    <div id="phaseRows"></div>
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="1">← Anterior</button><button class="btn btn-ghost no-print" data-goto="3">Siguiente →</button></div>
+  </section>
+
+  <!-- 3 · C Sin IA -->
+  <section class="panel" role="tabpanel" data-panel="3" aria-label="Actividades sin IA" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Sección C</div><h2 class="panel-title">Actividades realizadas sin intervención de IA</h2></div>
+    <p class="panel-desc">Describa cómo se realizaron estas actividades sin apoyo de IA.</p>
+    <div id="noaiRows"></div>
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="2">← Anterior</button><button class="btn btn-ghost no-print" data-goto="4">Siguiente →</button></div>
+  </section>
+
+  <!-- 4 · D Verificación -->
+  <section class="panel" role="tabpanel" data-panel="4" aria-label="Procedimiento de verificación" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Sección D</div><h2 class="panel-title">Procedimiento de verificación</h2></div>
+    <p class="panel-desc">Describa cómo verificó citas, referencias y recursos generados (búsqueda en fuentes primarias, contraste con catálogos, etc.).</p>
+    <div class="field">
+      <label for="f_verif">Procedimiento de verificación</label>
+      <textarea id="f_verif" data-k="verificacion" placeholder="Qué se contrastó, contra qué fuente, cuántos elementos se revisaron y cuántos se descartaron"></textarea>
+      <span class="help">Indique cifras concretas: número de referencias comprobadas, descartadas y corregidas.</span>
+      <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+        <p class="g-q"><b>Responda:</b> ¿cómo comprobó que las citas, referencias, datos e imágenes sugeridos o generados por IA existen y dicen lo que usted afirma? ¿Qué buscador, catálogo o base de datos usó? ¿Cuántos elementos revisó y cuántos descartó?</p>
+        <p class="g-e"><b>Ejemplo:</b> Cada referencia sugerida se buscó por DOI o título en Scielo, Alicia y el catálogo de la biblioteca del IDC. De 16 referencias propuestas, 4 no existían y se eliminaron; 3 correspondían a otro autor y se corrigieron. Las cifras del capítulo 2 se contrastaron con el Censo Nacional 2017 del INEI. Las imágenes generadas se identifican en el pie con herramienta, modelo y fecha.</p>
+      </div></details>
+    </div>
+    <div class="field" style="max-width:320px">
+      <label for="f_anexo">Referencia al anexo con la evidencia</label>
+      <input type="text" id="f_anexo" data-k="anexoRef" placeholder="Anexo N.° 3" autocomplete="off">
+      <span class="help">Obligatorio en los niveles AIAS 3, 4 y 5 (bitácora de prompts).</span>
+      <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+        <p class="g-q"><b>Responda:</b> ¿en qué anexo del trabajo se encuentra la bitácora de prompts o las capturas de las sesiones? La bitácora registra fecha, instrucción literal, salida obtenida y decisión tomada.</p>
+        <p class="g-e"><b>Ejemplo:</b> Anexo N.° 3 — Bitácora de prompts (12 entradas, del 2026-03-04 al 2026-04-02).</p>
+      </div></details>
+    </div>
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="3">← Anterior</button><button class="btn btn-ghost no-print" data-goto="5">Siguiente →</button></div>
+  </section>
+
+  <!-- 5 · E Firma -->
+  <section class="panel" role="tabpanel" data-panel="5" aria-label="Declaración y firma" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Sección E</div><h2 class="panel-title">Declaración y firma</h2></div>
+    <div class="declbox">
+      <p>Declaro que la información consignada es veraz y que asumo responsabilidad plena por el contenido final del trabajo.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="f_decl" data-k="declara"><span>Acepto la declaración y asumo la responsabilidad indicada. <span class="req">*</span></span></label>
+    <div class="grid2" style="margin-top:8px">
+      <div class="field">
+        <label for="f_firma">Firma (nombre para firma digital) <span class="req">*</span></label>
+        <input type="text" id="f_firma" data-k="firma" autocomplete="name" placeholder="Nombre completo de quien firma">
+        <span class="help">Escribir el nombre equivale a la firma para efectos de esta declaración. Aparece en el sello de verificación.</span>
+        <details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">
+          <p class="g-q"><b>Responda:</b> ¿quién asume la responsabilidad del contenido? En trabajos grupales firma cada integrante; genere un sello por integrante o consigne los nombres separados por punto y coma.</p>
+          <p class="g-e"><b>Ejemplo:</b> Mario Rafael Quiroz Martínez.</p>
+        </div></details>
+      </div>
+      <div class="field">
+        <label for="f_fecha">Fecha <span class="req">*</span></label>
+        <input type="date" id="f_fecha" data-k="fecha">
+      </div>
+    </div>
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="4">← Anterior</button><button class="btn btn-ghost no-print" data-goto="6">Ver resumen →</button></div>
+  </section>
+
+  <!-- 6 · Resumen / Exportar -->
+  <section class="panel" role="tabpanel" data-panel="6" aria-label="Resumen y exportación" hidden>
+    <div class="panel-head"><div class="panel-eyebrow">Cierre</div><h2 class="panel-title">Resumen y envío</h2></div>
+    <p class="panel-desc">Revise los datos, complete lo pendiente y descargue, imprima o envíe la declaración.</p>
+
+    <div class="completion no-print">
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="pct" id="barPct">0%</span>
+    </div>
+
+    <div class="summary-sheet" id="summarySheet"></div>
+
+    <div class="actions no-print">
+      <button class="btn btn-primary" id="btnCert">Certificado (PDF)</button>
+      <button class="btn btn-ghost" id="btnPrint">Certificado + declaración (PDF)</button>
+      <button class="btn btn-ghost" id="btnMail">Enviar por correo</button>
+      <button class="btn btn-ghost" id="btnCopy">Copiar resumen</button>
+      <button class="btn btn-ghost" id="btnJson">Descargar copia (.json)</button>
+      <button class="btn btn-ghost" id="btnLoad">Cargar copia (.json)</button>
+      <button class="btn btn-ghost" id="btnReset" style="margin-left:auto">Vaciar esta especialidad</button>
+      <input type="file" id="fileJson" accept="application/json" class="visually-hidden">
+    </div>
+
+    <div class="seal">
+      <div class="seal-preview"><canvas id="sealCanvas" role="img" aria-label="Sello de verificación con código QR"></canvas></div>
+      <div class="seal-meta">
+        <h4>Sello de verificación</h4>
+        <p>Imagen lista para insertar en el trabajo de investigación. El marco lleva el nombre de quien firma, el rótulo «Declaración de uso de IA-Gen», el logotipo del IDC y el año. En el modo «declaración completa» el código QR contiene el texto íntegro de las secciones A a E, legible al escanear con cualquier lector; en «resumen breve» solo los datos de cabecera. Todo se genera sin conexión.</p>
+        <div class="seal-mode no-print" role="group" aria-label="Contenido del código QR">
+          <button type="button" data-qrmode="full" aria-pressed="true">Completa legible</button>
+          <button type="button" data-qrmode="zip" aria-pressed="false">Completa compacta</button>
+          <button type="button" data-qrmode="short" aria-pressed="false">Resumen breve</button>
+        </div>
+        <div class="seal-actions no-print">
+          <button class="btn btn-primary" id="btnSealPng" type="button">Descargar sello (PNG)</button>
+          <button class="btn btn-ghost" id="btnSealRefresh" type="button">Actualizar</button>
+        </div>
+        <p class="seal-tip" id="sealTip">Insértelo en la página de anexos con el lado mínimo indicado abajo. Por debajo de esa medida el código deja de leerse en impresión.</p>
+        <p class="seal-stats" id="sealStats"></p>
+        <details class="guide no-print" id="qrReader"><summary>Leer el contenido de un sello</summary><div class="g-body">
+          <p class="g-q">Pegue aquí el texto obtenido al escanear un código QR de este formato. Si está comprimido, se reconstruye la declaración completa.</p>
+          <textarea id="qrIn" rows="3" placeholder="IDC-DECL-IA*..." aria-label="Contenido escaneado"></textarea>
+          <button class="btn btn-ghost" id="btnQrRead" type="button" style="margin-top:8px">Leer contenido</button>
+          <pre id="qrOut" class="qr-out" hidden></pre>
+        </div></details>
+        <div class="qr-code" id="qrCode"></div>
+      </div>
+    </div>
+
+    <div class="pager"><button class="btn btn-ghost no-print" data-goto="5">← Anterior</button><span></span></div>
+  </section>
+
+  <div class="foot">
+    <b>Jefatura de la Unidad de Investigación 2026</b> — Instituto de Educación Superior Público «Diseño y Comunicación».<br>
+    Formato derivado del Anexo 1 del Reglamento de Uso de Inteligencia Artificial en Trabajos Académicos. Los datos se guardan solo en este navegador.
+  </div>
+</main>
+
+<div class="modal" id="meanModal" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="meanTitle">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow">Sección B · Fases</div>
+        <h2 id="meanTitle">Qué significa cada fase</h2>
+      </div>
+      <button class="modal-x" type="button" data-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-tabs" id="meanTabs" role="group" aria-label="Carrera profesional"></div>
+    <div class="modal-body" id="meanBody"></div>
+    <div class="modal-foot">
+      <p>La fase se marca «Sí» cuando una herramienta de IA intervino en ella, aunque el resultado se haya reescrito o descartado después.</p>
+      <button class="btn btn-primary" type="button" data-close>Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div class="savechip" id="saveChip">Guardado</div>
+
+<script>/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map</script>
+<script>
+(function(){
+  "use strict";
+  /* Modo demostración: un archivo derivado puede definir window.IDC_DEMO
+     antes de este script para precargar un ejemplo por especialidad. */
+  var DEMO = (typeof window!=="undefined" && window.IDC_DEMO && window.IDC_DEMO.esp) ? window.IDC_DEMO : null;
+  var STORAGE_KEY = "idc-decl-ia:v1" + (DEMO ? ":demo-"+DEMO.esp : "");
+
+  var SPECS = {
+    interiores:  {name:"Diseño de Interiores",     accent:"#009c9d", ink:"#00706f", soft:"#e6f6f6"},
+    publicitario:{name:"Diseño Publicitario",      accent:"#009ad3", ink:"#0072a3", soft:"#e6f5fb"},
+    modas:       {name:"Diseño de Modas",          accent:"#e14a94", ink:"#b62f76", soft:"#fdeaf3"},
+    audiovisual: {name:"Comunicación Audiovisual", accent:"#f3a20b", ink:"#9c6700", soft:"#fdf3e0"}
+  };
+  var AIAS = {
+    1:{nm:"Sin IA", d:"Trabajo realizado íntegramente sin apoyo de IA.", cond:"Sin condiciones adicionales."},
+    2:{nm:"Planificación asistida", d:"Ideación y planificación únicamente.", cond:"Condición: registrar los prompts usados y reflexionar sobre el aporte de la IA."},
+    3:{nm:"Finalización asistida", d:"Redacción, edición y análisis con voz propia.", cond:"Condición: declaración de uso y verificación crítica. Bitácora de prompts exigible."},
+    4:{nm:"IA completa", d:"Uso estratégico durante toda la evaluación.", cond:"Condición: demostrar pensamiento crítico y bitácora completa. Bitácora de prompts exigible."},
+    5:{nm:"Exploración de IA", d:"Co-creación de nuevas metodologías.", cond:"Condición: codiseño docente-estudiante y reflexión ética. Bitácora de prompts exigible."}
+  };
+  var PHASES = ["Planificación","Textualización","Revisión","Análisis","Generación de ideas","Traducción","Codificación","Curaduría"];
+  var NOAI = ["Definición del problema","Selección de fuentes","Análisis crítico","Toma de decisiones finales","Redacción final"];
+
+  /* Ayuda por campo: ph = texto del placeholder, q = pregunta guía, e = ejemplo */
+  var PHASE_HELP = {
+    "Planificación":{
+      ph:"Qué pidió, qué devolvió la herramienta y qué decidió usted",
+      q:"¿para qué usó la IA al delimitar el tema, armar el esquema o fijar el cronograma? ¿Qué aceptó y qué descartó?",
+      e:"Solicité tres esquemas posibles para el capítulo 2. Elegí uno, eliminé dos apartados y reordené el resto según los objetivos específicos aprobados en la asesoría del 2026-03-05."},
+    "Textualización":{
+      ph:"Qué apartado, cuántas palabras y qué proporción reescribió",
+      q:"¿qué partes del texto se redactaron con apoyo de IA, con qué extensión y cuánto reescribió usted?",
+      e:"Generé un borrador del apartado 3.1 (280 palabras). Reescribí cerca del 70 %, cambié los ejemplos por casos de campo y añadí las cuatro fuentes citadas."},
+    "Revisión":{
+      ph:"Qué se revisó: ortotipografía, coherencia, formato de citas",
+      q:"¿qué se revisó con IA y sobre qué parte del documento? ¿Qué correcciones aceptó y cuáles rechazó?",
+      e:"Revisión ortotipográfica del capítulo 1 y control del formato APA 7 en 14 referencias. Rechacé seis sugerencias que alteraban la terminología técnica de la especialidad."},
+    "Análisis":{
+      ph:"Qué datos o materiales analizó y con qué instrucción",
+      q:"¿qué datos, imágenes o textos se procesaron con IA, con qué instrucción y cómo comprobó el resultado?",
+      e:"Clasifiqué 62 respuestas abiertas de la encuesta en cinco categorías. Revisé la asignación caso por caso y reasigné nueve respuestas."},
+    "Generación de ideas":{
+      ph:"Cuántas alternativas pidió y con qué criterio las filtró",
+      q:"¿qué alternativas solicitó (nombres, conceptos, rutas visuales), cuántas obtuvo y con qué criterio seleccionó?",
+      e:"Pedí 20 nombres para la marca. Descarté 18 por coincidencia con registros vigentes en Indecopi y trabajé los dos restantes con bocetos propios."},
+    "Traducción":{
+      ph:"Qué texto, de qué idioma a cuál y quién verificó",
+      q:"¿qué fragmento se tradujo, entre qué idiomas y quién verificó la equivalencia de los términos técnicos?",
+      e:"Traducción del resumen (150 palabras) del español al inglés. Contrasté la terminología con el glosario del curso y la revisó la docente el 2026-04-08."},
+    "Codificación":{
+      ph:"Qué código se generó o corrigió y cómo lo probó",
+      q:"¿qué código se generó, adaptó o depuró, en qué lenguaje y con qué pruebas lo validó?",
+      e:"Generé la función de validación del formulario en JavaScript (32 líneas). La probé en Chrome, Firefox y Safari, y corrigí el manejo de campos vacíos."},
+    "Curaduría":{
+      ph:"Qué materiales se filtraron, con qué criterio y qué quedó fuera",
+      q:"¿qué papel tuvo la IA al seleccionar, ordenar o descartar referentes, imágenes, tomas o materiales? ¿Quién tomó la decisión final y cómo comprobó autoría y licencias?",
+      e:"Pedí una preselección de 30 referentes por afinidad con el concepto. Comprobé autoría y licencia de cada uno, descarté 22 por falta de crédito verificable y ordené los ocho restantes en el panel de referencias."}
+  };
+
+  /* Significado de cada fase, general y aplicado a cada carrera. */
+  var PHASE_MEAN = {
+    "Planificación":{
+      gen:"Decidir qué se va a hacer, con qué alcance y en qué plazos, antes de producir.",
+      interiores:"Programa de necesidades, alcance de la intervención y cronograma de levantamiento, anteproyecto y entrega.",
+      publicitario:"Brief, objetivos de campaña, definición de público y calendario de piezas.",
+      modas:"Concepto de colección, número de prendas, ficha de materiales y calendario de patronaje y confección.",
+      audiovisual:"Plan de rodaje, escaleta, cronograma de producción y necesidades técnicas."},
+    "Textualización":{
+      gen:"Convertir ideas y datos en texto redactado.",
+      interiores:"Memoria descriptiva, justificación del partido y especificaciones técnicas.",
+      publicitario:"Copies, guiones, titulares y documento de campaña.",
+      modas:"Memoria de colección, fichas técnicas y descripción de procesos.",
+      audiovisual:"Guion, voz en off, sinopsis y dossier de producción."},
+    "Revisión":{
+      gen:"Comprobar y corregir lo ya producido, sin generar contenido nuevo.",
+      interiores:"Coherencia entre planos, cotas y memoria; corrección del documento.",
+      publicitario:"Coherencia entre concepto y piezas; corrección de textos y formatos.",
+      modas:"Correspondencia entre fichas, patrones y prototipos; corrección de la memoria.",
+      audiovisual:"Contraste entre guion, escaleta y montaje; corrección del dossier y de los subtítulos."},
+    "Análisis":{
+      gen:"Procesar datos o materiales para obtener resultados interpretables.",
+      interiores:"Mediciones de obra, encuestas de uso del espacio, aforos, asoleamiento o acústica.",
+      publicitario:"Datos de audiencia, resultados de encuestas, métricas y comentarios del público.",
+      modas:"Datos de tallas, composición textil, costos y respuestas del público objetivo.",
+      audiovisual:"Transcripciones de entrevistas, registro de campo, metraje y datos de audiencia."},
+    "Generación de ideas":{
+      gen:"Producir alternativas para elegir entre ellas.",
+      interiores:"Alternativas de distribución, materiales, mobiliario y tratamiento de superficies.",
+      publicitario:"Conceptos creativos, nombres, titulares y rutas visuales.",
+      modas:"Siluetas, paletas, combinaciones de materiales y nombres de colección.",
+      audiovisual:"Títulos, estructuras de montaje, tratamientos visuales y recursos sonoros."},
+    "Traducción":{
+      gen:"Pasar contenido de una lengua a otra.",
+      interiores:"Normas técnicas, fichas de fabricante y bibliografía en otro idioma.",
+      publicitario:"Mensajes adaptados a otra lengua, incluidas lenguas originarias, con revisión de hablante.",
+      modas:"Fichas de materiales, normativa textil y referencias de tendencias.",
+      audiovisual:"Subtítulos, entrevistas y material de archivo."},
+    "Codificación":{
+      gen:"Escribir o corregir código o instrucciones ejecutables.",
+      interiores:"Scripts de modelado, parámetros BIM y cálculos automatizados.",
+      publicitario:"Piezas interactivas, plantillas web y automatización de publicaciones.",
+      modas:"Escalado de tallas, cálculo de consumos y marcadas automatizadas.",
+      audiovisual:"Scripts de edición, sincronización de subtítulos y automatización de exportaciones."},
+    "Curaduría":{
+      gen:"Seleccionar, ordenar y justificar qué materiales entran en el trabajo y cuáles quedan fuera; incluye comprobar autoría, licencia y procedencia.",
+      interiores:"Referentes proyectuales, muestras de material y material gráfico que sustenta la propuesta.",
+      publicitario:"Referentes de campaña, imágenes de banco y piezas que integran el portafolio.",
+      modas:"Referentes de colección, telas, avíos y prendas que integran la muestra.",
+      audiovisual:"Material de archivo, selección de tomas, música y piezas que entran en el corte final."}
+  };
+  var NOAI_HELP = {
+    "Definición del problema":{
+      ph:"Cómo llegó al problema: observación, entrevistas, encargo",
+      q:"¿cómo identificó el problema y con qué evidencia directa?",
+      e:"Observación en campo del 3 al 7 de marzo de 2026 y dos entrevistas a comerciantes del mercado."},
+    "Selección de fuentes":{
+      ph:"Dónde buscó, cuántos resultados revisó y cuántos usó",
+      q:"¿en qué catálogos o repositorios buscó, con qué criterios de inclusión y cuántas fuentes retuvo?",
+      e:"Búsqueda manual en Alicia, Scielo y Redalyc; 18 resultados revisados y 9 seleccionados por pertinencia y año de publicación."},
+    "Análisis crítico":{
+      ph:"Cómo comparó, contrastó o interpretó el material",
+      q:"¿cómo comparó e interpretó las fuentes o los datos, y con qué instrumento propio?",
+      e:"Matriz comparativa propia de tres autores sobre señalética; conclusiones redactadas y discutidas en la asesoría del 2026-04-02."},
+    "Toma de decisiones finales":{
+      ph:"Qué decidió, con qué criterio y con quién lo validó",
+      q:"¿qué decisiones de fondo o de forma tomó usted y con qué criterio?",
+      e:"Elección de la paleta cromática y de la retícula tras dos asesorías con el docente; se priorizaron contraste y legibilidad a tres metros."},
+    "Redacción final":{
+      ph:"Quién redactó la versión final y en qué fechas",
+      q:"¿quién escribió y ajustó la versión entregada, y en qué periodo?",
+      e:"Redacción y ajuste del documento completo por el autor, del 15 al 20 de abril de 2026."}
+  };
+  function guideHTML(q,e){
+    return '<details class="guide"><summary>Cómo completar este campo</summary><div class="g-body">'+
+      '<p class="g-q"><b>Responda:</b> '+q+'</p>'+
+      '<p class="g-e"><b>Ejemplo:</b> '+e+'</p></div></details>';
+  }
+
+  /* Declaraciones ficticias completas, una por especialidad. */
+  var DEMO_DATA = {
+  "interiores": {
+    "trabajo": "Acondicionamiento acústico y lumínico de la sala de lectura de la biblioteca del IDC",
+    "autor": "Andrea Milagros Cáceres Loayza",
+    "curso": "Proyecto Integrador V — VI ciclo — 2026-I",
+    "aias": 3,
+    "tools": [
+      {
+        "h": "ChatGPT",
+        "v": "GPT-4o",
+        "f": "2026-03-04 a 2026-03-18"
+      },
+      {
+        "h": "Adobe Firefly",
+        "v": "Image 3",
+        "f": "2026-03-20"
+      },
+      {
+        "h": "LanguageTool",
+        "v": "Versión web",
+        "f": "2026-04-02"
+      }
+    ],
+    "phases": [
+      {
+        "on": "si",
+        "desc": "Pedí tres estructuras posibles para el informe. Elegí una, eliminé el apartado de costos y reordené el resto según los objetivos aprobados el 2026-03-06."
+      },
+      {
+        "on": "si",
+        "desc": "Borrador del marco teórico sobre absorción acústica (320 palabras). Reescribí cerca del 70 % e incorporé las cuatro fuentes verificadas."
+      },
+      {
+        "on": "si",
+        "desc": "Revisión ortotipográfica de los capítulos 1 y 2 y control del formato APA 7 en 14 referencias. Rechacé seis cambios que alteraban términos técnicos."
+      },
+      {
+        "on": "si",
+        "desc": "Clasifiqué 48 respuestas de la encuesta a usuarios de la biblioteca en cuatro categorías de molestia sonora. Revisé la asignación caso por caso y corregí siete."
+      },
+      {
+        "on": "si",
+        "desc": "Solicité doce alternativas de tratamiento del cielo raso. Descarté diez por incompatibilidad con la altura libre de 2.60 m del ambiente."
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "si",
+        "desc": "Pedí una preselección de referentes de acondicionamiento acústico en bibliotecas. Comprobé autoría, año y ficha técnica de cada uno; descarté 14 de 20 y ordené los seis restantes en el panel de referencias."
+      }
+    ],
+    "noai": [
+      "Observación en campo del 3 al 7 de marzo de 2026 y mediciones con sonómetro en tres horarios.",
+      "Búsqueda manual en Alicia, Scielo y el catálogo de la biblioteca; 21 resultados revisados y 9 seleccionados.",
+      "Matriz comparativa propia de tres autores sobre confort acústico en bibliotecas.",
+      "Elección de materiales y de la disposición del mobiliario tras dos asesorías con el docente.",
+      "Redacción y ajuste del documento completo por la autora, del 20 al 28 de abril de 2026."
+    ],
+    "verificacion": "Cada referencia sugerida se buscó por DOI o título en Scielo, Alicia y el catálogo del IDC. De 16 referencias propuestas, 4 no existían y se eliminaron; 3 correspondían a otro autor y se corrigieron. Los valores de coeficiente de absorción se contrastaron con las fichas técnicas del fabricante. Las imágenes generadas se identifican en el pie con herramienta, modelo y fecha.",
+    "anexoRef": "Anexo N.º 3",
+    "declara": true,
+    "firma": "Andrea Milagros Cáceres Loayza",
+    "fecha": "2026-05-08"
+  },
+  "publicitario": {
+    "trabajo": "Campaña de comunicación para la prevención del dengue en el distrito de Comas",
+    "autor": "Kevin Alonso Bravo Quispe",
+    "curso": "Taller de Campañas Integradas — V ciclo — 2026-I",
+    "aias": 4,
+    "tools": [
+      {
+        "h": "ChatGPT",
+        "v": "GPT-4o",
+        "f": "2026-03-10 a 2026-04-14"
+      },
+      {
+        "h": "Adobe Firefly",
+        "v": "Image 3",
+        "f": "2026-03-25 a 2026-03-27"
+      },
+      {
+        "h": "Canva",
+        "v": "Magic Studio",
+        "f": "2026-04-01"
+      }
+    ],
+    "phases": [
+      {
+        "on": "si",
+        "desc": "Contrasté dos estructuras de brief y armé el cronograma de producción de seis semanas. Ajusté los plazos tras la revisión del docente del 2026-03-13."
+      },
+      {
+        "on": "si",
+        "desc": "Primer borrador de los copies de cinco piezas para redes. Reescribí todos los titulares y conservé dos textos de apoyo con edición menor."
+      },
+      {
+        "on": "si",
+        "desc": "Control de coherencia entre el concepto y las piezas, y revisión ortotipográfica del documento de campaña."
+      },
+      {
+        "on": "si",
+        "desc": "Agrupé 120 comentarios de la fanpage municipal en cinco temas de percepción del riesgo. Verifiqué manualmente una muestra de 30."
+      },
+      {
+        "on": "si",
+        "desc": "Pedí 25 conceptos creativos y 30 titulares. Seleccioné dos conceptos y los desarrollé con bocetos propios."
+      },
+      {
+        "on": "si",
+        "desc": "Traducción del guion del spot radial al quechua chanka (95 palabras). La revisó una hablante nativa el 2026-04-18."
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "si",
+        "desc": "Preselección de 40 imágenes de banco por afinidad con el concepto. Comprobé la licencia de uso de cada una y descarté 33; las siete restantes se acreditan en el anexo de piezas."
+      }
+    ],
+    "noai": [
+      "Entrevistas a cuatro vecinos y a una promotora de salud del centro de salud de Collique, 12 y 13 de marzo de 2026.",
+      "Revisión de las salas situacionales del Ministerio de Salud y de dos tesis del repositorio Alicia.",
+      "Comparación entre el diagnóstico local y los datos epidemiológicos, con conclusiones propias.",
+      "Elección del concepto rector, del tono y de los medios, sustentada ante el docente el 2026-04-10.",
+      "Redacción final del documento de campaña y del sustento de piezas por el autor."
+    ],
+    "verificacion": "Las cifras de casos se tomaron de la sala situacional oficial y no de la salida del modelo. De 11 referencias sugeridas por la herramienta, 5 no se pudieron localizar y se descartaron. Las imágenes generadas se declaran en el pie de cada pieza y no representan personas reales ni situaciones documentales.",
+    "anexoRef": "Anexo N.º 4",
+    "declara": true,
+    "firma": "Kevin Alonso Bravo Quispe",
+    "fecha": "2026-05-06"
+  },
+  "modas": {
+    "trabajo": "Colección cápsula de cinco prendas con descarte textil del emporio de Gamarra",
+    "autor": "Luciana Fernanda Ríos Mendoza",
+    "curso": "Proyecto de Colección — VI ciclo — 2026-I",
+    "aias": 2,
+    "tools": [
+      {
+        "h": "ChatGPT",
+        "v": "GPT-4o",
+        "f": "2026-03-16 a 2026-03-19"
+      }
+    ],
+    "phases": [
+      {
+        "on": "si",
+        "desc": "Pedí un listado de etapas para organizar el desarrollo de la colección. Adopté cuatro etapas y descarté las referidas a comercialización por estar fuera del alcance del curso."
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "si",
+        "desc": "Solicité quince palabras clave para el concepto de la colección a partir de mi investigación de campo. Retuve tres y las desarrollé en un panel de inspiración propio."
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "no",
+        "desc": ""
+      },
+      {
+        "on": "no",
+        "desc": ""
+      }
+    ],
+    "noai": [
+      "Recorrido por seis talleres de Gamarra entre el 9 y el 13 de marzo de 2026 y registro fotográfico del descarte disponible.",
+      "Revisión de dos manuales de patronaje y de tres tesis del repositorio institucional.",
+      "Análisis del descarte por composición y metraje en una matriz propia, con descarte de dos rutas de diseño.",
+      "Definición de la silueta, la paleta y el orden de las cinco prendas, validada en la asesoría del 2026-04-09.",
+      "Fichas técnicas, patronaje, confección de los prototipos y redacción del informe por la autora."
+    ],
+    "verificacion": "Las tres fuentes citadas se ubicaron físicamente en la biblioteca del IDC antes de incorporarlas. La herramienta no generó imágenes, referencias ni texto del informe, por lo que la verificación se limitó a la revisión de las ideas propuestas en la fase de planificación.",
+    "anexoRef": "Anexo N.º 2",
+    "declara": true,
+    "firma": "Luciana Fernanda Ríos Mendoza",
+    "fecha": "2026-05-11"
+  },
+  "audiovisual": {
+    "trabajo": "Cortometraje documental «Ruta 73» sobre el transporte urbano en Lima Norte",
+    "autor": "Diego Sebastián Palomino Ayala",
+    "curso": "Realización Documental — VI ciclo — 2026-I",
+    "aias": 5,
+    "tools": [
+      {
+        "h": "ChatGPT",
+        "v": "GPT-4o",
+        "f": "2026-03-02 a 2026-04-30"
+      },
+      {
+        "h": "OpenAI Whisper",
+        "v": "large-v3",
+        "f": "2026-04-06 a 2026-04-08"
+      },
+      {
+        "h": "Adobe Podcast",
+        "v": "Enhance Speech",
+        "f": "2026-04-12"
+      },
+      {
+        "h": "Adobe Firefly",
+        "v": "Image 3",
+        "f": "2026-04-20"
+      }
+    ],
+    "phases": [
+      {
+        "on": "si",
+        "desc": "Codiseñé con el docente una rutina de trabajo con la herramienta: cada sesión parte de material propio y termina con una nota de decisión. Se aplicó en las ocho semanas del proyecto."
+      },
+      {
+        "on": "si",
+        "desc": "Borradores de la escaleta y de la voz en off. La versión final es de mi autoría; conservé dos frases de conexión propuestas por la herramienta."
+      },
+      {
+        "on": "si",
+        "desc": "Revisión de continuidad entre escaleta y montaje, y corrección ortotipográfica del dossier de producción."
+      },
+      {
+        "on": "si",
+        "desc": "Agrupé las 14 entrevistas transcritas en seis ejes temáticos. Contrasté cada asignación con el audio original antes de aceptarla."
+      },
+      {
+        "on": "si",
+        "desc": "Pedí veinte títulos y ocho estructuras de montaje. Elegí una estructura y la modifiqué tras el primer corte."
+      },
+      {
+        "on": "si",
+        "desc": "Subtítulos al inglés del corte final (612 líneas). Revisé la terminología de transporte con el glosario del curso y corregí 38 líneas."
+      },
+      {
+        "on": "si",
+        "desc": "Generé un script en Python para renombrar y sincronizar los archivos .srt con los cortes. Lo probé con los tres cortes existentes y corregí el desfase inicial."
+      },
+      {
+        "on": "si",
+        "desc": "Preclasifiqué seis horas de material bruto por tema y calidad de audio. Revisé cada marca contra el material original y seleccioné 42 tomas para el montaje; la música se eligió del catálogo con licencia del curso."
+      }
+    ],
+    "noai": [
+      "Observación en la ruta 73 durante nueve jornadas y acuerdo de grabación con dos empresas de transporte.",
+      "Selección de archivo audiovisual en la Biblioteca Nacional y de tres estudios sobre movilidad urbana.",
+      "Interpretación de las entrevistas y definición de la tesis del documental por el autor.",
+      "Decisiones de estructura, duración y cierre, tomadas en las asesorías del 2026-04-16 y 2026-04-23.",
+      "Rodaje, montaje, corrección de color y redacción del dossier por el autor y el equipo de producción."
+    ],
+    "verificacion": "Las transcripciones automáticas se cotejaron con el audio original línea por línea; se corrigieron 96 segmentos con nombres propios y topónimos. Las cifras de pasajeros provienen de los boletines oficiales y no del modelo. De 9 referencias sugeridas, 3 no existían. El plano de recurso generado con IA se identifica en los créditos y ocupa 4 segundos del corte final.",
+    "anexoRef": "Anexo N.º 5",
+    "declara": true,
+    "firma": "Diego Sebastián Palomino Ayala",
+    "fecha": "2026-05-14"
+  }
+};
+
+  var $ = function(s,r){return (r||document).querySelector(s);};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+  var state = load();
+  var active = state.active && SPECS[state.active] ? state.active : "interiores";
+  var step = 0;
+
+  function blank(){
+    return {trabajo:"",autor:"",curso:"",aias:0,tools:[{h:"",v:"",f:""}],
+      phases:PHASES.map(function(){return {on:null,desc:""};}),
+      noai:NOAI.map(function(){return "";}),
+      verificacion:"",anexoRef:"",declara:false,firma:"",fecha:""};
+  }
+  function load(){
+    try{var raw=localStorage.getItem(STORAGE_KEY); if(raw){var o=JSON.parse(raw); o.data=o.data||{}; return o;}}catch(e){}
+    if(DEMO && SPECS[DEMO.esp]){
+      var dd={}; dd[DEMO.esp]=Object.assign(blank(), DEMO.datos||{});
+      return {active:DEMO.esp, data:dd, qrmode:"full"};
+    }
+    return {active:"interiores", data:{}};
+  }
+  function save(){
+    try{localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); flashSave();}catch(e){}
+  }
+  function cur(){
+    if(!state.data[active]) state.data[active]=blank();
+    var d=state.data[active];
+    /* Los borradores guardados antes de añadir una fase traen menos filas. */
+    if(!d.phases) d.phases=[];
+    while(d.phases.length<PHASES.length) d.phases.push({on:null,desc:""});
+    if(d.phases.length>PHASES.length) d.phases.length=PHASES.length;
+    if(!d.noai) d.noai=[];
+    while(d.noai.length<NOAI.length) d.noai.push("");
+    return d;
+  }
+  var chipT;
+  function flashSave(){
+    var c=$("#saveChip"); c.classList.add("show"); clearTimeout(chipT);
+    chipT=setTimeout(function(){c.classList.remove("show");},1100);
+  }
+
+  /* ---------- Theme ---------- */
+  function applyTheme(){
+    var s=SPECS[active], r=document.documentElement.style;
+    r.setProperty("--accent",s.accent); r.setProperty("--accent-ink",s.ink); r.setProperty("--accent-soft",s.soft);
+    $("#printSpec").textContent = "Especialidad: "+s.name;
+  }
+
+  /* ---------- Render dynamic sections ---------- */
+  function renderTools(){
+    var d=cur(), box=$("#toolRows"); box.innerHTML="";
+    d.tools.forEach(function(t,i){
+      var row=document.createElement("div"); row.className="tool-row";
+      row.innerHTML =
+        '<input type="text" placeholder="Ej.: ChatGPT" aria-label="Herramienta" value="">'+
+        '<input type="text" placeholder="Ej.: GPT-4o" aria-label="Versión o modelo" value="">'+
+        '<input type="text" placeholder="Ej.: 2026-03-04 a 2026-03-09" aria-label="Fechas de uso" value="">'+
+        '<button class="rm no-print" type="button" title="Quitar" aria-label="Quitar herramienta">×</button>';
+      var ins=row.querySelectorAll("input");
+      ins[0].value=t.h; ins[1].value=t.v; ins[2].value=t.f;
+      ins[0].oninput=function(){t.h=this.value; save(); updateSummary();};
+      ins[1].oninput=function(){t.v=this.value; save();};
+      ins[2].oninput=function(){t.f=this.value; save();};
+      row.querySelector(".rm").onclick=function(){ if(d.tools.length>1){d.tools.splice(i,1);} else {d.tools[0]={h:"",v:"",f:""};} save(); renderTools(); updateSummary();};
+      box.appendChild(row);
+    });
+  }
+  function renderPhases(){
+    var d=cur(), box=$("#phaseRows"); box.innerHTML="";
+    PHASES.forEach(function(nm,i){
+      var p=d.phases[i];
+      var el=document.createElement("div"); el.className="phase";
+      var g=PHASE_HELP[nm]||{ph:"Descripción del uso en esta fase",q:"¿cómo se usó la IA en esta fase?",e:"—"};
+      el.innerHTML =
+        '<div class="phase-top"><span class="phase-name">'+nm+'</span>'+
+        '<span class="toggle" role="group" aria-label="'+nm+': ¿se usó IA?">'+
+        '<button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></span></div>'+
+        '<div class="phase-body"><textarea placeholder="'+g.ph+'" aria-label="Descripción '+nm+'"></textarea>'+
+        '<p class="phase-hint">Describa la acción concreta, su alcance y qué decidió usted. Evite fórmulas genéricas como «se usó IA».</p>'+
+        guideHTML(g.q,g.e)+'</div>';
+      var btns=el.querySelectorAll(".toggle button");
+      var ta=el.querySelector("textarea");
+      var body=el.querySelector(".phase-body");
+      ta.value=p.desc;
+      function paint(){
+        btns[0].setAttribute("aria-pressed", p.on==="si"?"true":"false");
+        btns[1].setAttribute("aria-pressed", p.on==="no"?"true":"false");
+        body.hidden = (p.on!=="si");
+      }
+      btns[0].onclick=function(){p.on=(p.on==="si"?null:"si"); paint(); save(); updateSummary();};
+      btns[1].onclick=function(){p.on=(p.on==="no"?null:"no"); if(p.on==="no")p.desc=""; ta.value=""; paint(); save(); updateSummary();};
+      ta.oninput=function(){p.desc=this.value; save();};
+      paint();
+      box.appendChild(el);
+    });
+  }
+  function renderNoai(){
+    var d=cur(), box=$("#noaiRows"); box.innerHTML="";
+    NOAI.forEach(function(nm,i){
+      var f=document.createElement("div"); f.className="field";
+      var g=NOAI_HELP[nm]||{ph:"Descripción",q:"¿cómo se realizó esta actividad sin IA?",e:"—"};
+      f.innerHTML='<label>'+nm+'</label><input type="text" aria-label="'+nm+'" placeholder="'+g.ph+'">'+guideHTML(g.q,g.e);
+      var inp=f.querySelector("input"); inp.value=d.noai[i];
+      inp.oninput=function(){d.noai[i]=this.value; save();};
+      box.appendChild(f);
+    });
+  }
+
+  /* ---------- Bind static fields ---------- */
+  function bindFields(){
+    $$("[data-k]").forEach(function(el){
+      var k=el.getAttribute("data-k");
+      if(el.type==="checkbox"){
+        el.onchange=function(){cur()[k]=el.checked; save(); updateSummary();};
+      } else {
+        el.oninput=function(){cur()[k]=el.value; save(); updateSummary();};
+      }
+    });
+  }
+  function fillFields(){
+    var d=cur();
+    $$("[data-k]").forEach(function(el){
+      var k=el.getAttribute("data-k");
+      if(el.type==="checkbox"){el.checked=!!d[k];} else {el.value=d[k]||"";}
+    });
+    paintAias();
+  }
+  function paintAias(){
+    var d=cur();
+    $$(".aias-seg").forEach(function(b){
+      b.setAttribute("aria-pressed", (+b.getAttribute("data-aias")===d.aias)?"true":"false");
+    });
+    var det=$("#aiasDetail");
+    if(d.aias && AIAS[d.aias]){
+      det.hidden=false;
+      det.innerHTML='<b>Nivel '+d.aias+' — '+AIAS[d.aias].nm+'.</b> '+AIAS[d.aias].d+'<span class="cond">'+AIAS[d.aias].cond+'</span>';
+    } else { det.hidden=true; }
+  }
+
+  /* ---------- Steps ---------- */
+  function setStep(n){
+    step=n;
+    $$(".step-tab").forEach(function(t){
+      var s=+t.getAttribute("data-step"), on=(s===n);
+      t.setAttribute("aria-selected", on?"true":"false");
+      t.tabIndex = on?0:-1;
+    });
+    $$(".panel[data-panel]").forEach(function(p){
+      p.hidden = (+p.getAttribute("data-panel")!==n);
+    });
+    if(n===6){updateSummary(); makeSeal();}
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /* ---------- Completeness / summary ---------- */
+  function required(){
+    var d=cur();
+    return [
+      ["Trabajo", d.trabajo],
+      ["Autor(a)", d.autor],
+      ["Curso / Programa", d.curso],
+      ["Nivel AIAS", d.aias?("Nivel "+d.aias+" — "+AIAS[d.aias].nm):""],
+      ["Declaración aceptada", d.declara?"Sí":""],
+      ["Firma", d.firma],
+      ["Fecha", d.fecha]
+    ];
+  }
+  function markDone(){
+    var d=cur();
+    var doneMap={
+      0:!!(d.trabajo&&d.autor&&d.curso&&d.aias),
+      1:d.tools.some(function(t){return t.h;}),
+      2:d.phases.some(function(p){return p.on;}),
+      3:d.noai.some(function(x){return x;}),
+      4:!!(d.verificacion||d.anexoRef),
+      5:!!(d.declara&&d.firma&&d.fecha)
+    };
+    $$(".step-tab").forEach(function(t){
+      var s=+t.getAttribute("data-step");
+      if(doneMap[s]) t.classList.add("done"); else t.classList.remove("done");
+    });
+  }
+  function updateSummary(){
+    markDone();
+    var d=cur(), req=required();
+    var filled=req.filter(function(r){return r[1];}).length;
+    var pct=Math.round(filled/req.length*100);
+    $("#barFill").style.width=pct+"%"; $("#barPct").textContent=pct+"%";
+    var rows=[["Especialidad", SPECS[active].name]].concat(req);
+    var tools=d.tools.filter(function(t){return t.h;});
+    rows.push(["Herramientas", tools.length? tools.map(function(t){return t.h+(t.v?" ("+t.v+")":"");}).join("; ") : ""]);
+    var ph=d.phases.map(function(p,i){return p.on==="si"?PHASES[i]:null;}).filter(Boolean);
+    rows.push(["Fases con IA", ph.join(", ")]);
+    rows.push(["Verificación", d.verificacion? "Descrita" : ""]);
+    var html=rows.map(function(r){
+      var v=r[1]? '<span class="sum-v">'+esc(r[1])+'</span>' : '<span class="sum-v empty">— pendiente —</span>';
+      return '<div class="sum-line"><span class="sum-k">'+r[0]+'</span>'+v+'</div>';
+    }).join("");
+    $("#summarySheet").innerHTML=html;
+    scheduleSeal();
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  /* ---------- Export ---------- */
+  function summaryText(){
+    var d=cur(), L=[];
+    L.push("DECLARACIÓN DE USO DE INTELIGENCIA ARTIFICIAL — Anexo 1");
+    L.push("Instituto de Educación Superior Público «Diseño y Comunicación»");
+    L.push("Especialidad: "+SPECS[active].name);
+    L.push("");
+    L.push("Trabajo: "+(d.trabajo||"—"));
+    L.push("Autor(a): "+(d.autor||"—"));
+    L.push("Curso / Programa: "+(d.curso||"—"));
+    L.push("Nivel AIAS: "+(d.aias?("Nivel "+d.aias+" — "+AIAS[d.aias].nm):"—"));
+    L.push("");
+    L.push("A. Herramientas:");
+    var tl=d.tools.filter(function(t){return t.h;});
+    if(tl.length) tl.forEach(function(t){L.push("  - "+t.h+(t.v?" | "+t.v:"")+(t.f?" | "+t.f:""));}); else L.push("  —");
+    L.push("B. Fases con IA:");
+    d.phases.forEach(function(p,i){ if(p.on==="si") L.push("  - "+PHASES[i]+(p.desc?": "+p.desc:"")); });
+    L.push("C. Actividades sin IA:");
+    d.noai.forEach(function(x,i){ if(x) L.push("  - "+NOAI[i]+": "+x); });
+    L.push("D. Verificación: "+(d.verificacion||"—"));
+    if(d.anexoRef) L.push("   Evidencia: "+d.anexoRef);
+    L.push("");
+    L.push("E. Declaración: "+(d.declara?"Aceptada":"No aceptada"));
+    L.push("Firma: "+(d.firma||"—")+"   Fecha: "+(d.fecha||"—"));
+    return L.join("\n");
+  }
+  /* Payload restringido al juego alfanumerico del estandar QR: reduce la
+     version del codigo y agranda los modulos para lectura impresa. */
+  var SPEC_CODE={interiores:"INT",publicitario:"PUB",modas:"MOD",audiovisual:"AUD"};
+  function az(s,n){
+    s=String(s||"");
+    if(s.normalize) s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    s=s.toUpperCase().replace(/[^0-9A-Z .\-\/:]/g," ").replace(/\s+/g," ").replace(/^ +| +$/g,"");
+    if(n && s.length>n) s=s.slice(0,n).replace(/ +$/,"");
+    return s;
+  }
+  function qrCore(){
+    var d=cur();
+    return [
+      "IDC-DECL-IA",
+      "E:"+(SPEC_CODE[active]||"IDC"),
+      "T:"+az(d.trabajo,30),
+      "A:"+az(d.firma||d.autor,28),
+      "N:"+(d.aias||0),
+      "H:"+d.tools.filter(function(t){return t.h;}).length,
+      "F:"+(d.fecha||sealYear())
+    ].join("*");
+  }
+  function chkCode(){ return checksum(qrCore()); }
+  function payloadShort(){ return qrCore()+"*C:"+chkCode(); }
+  function payloadFull(){
+    return summaryText()+"\n\nControl: IDC-DECL-IA \u00b7 chk:"+chkCode();
+  }
+  function qrMode(){
+    return (state.qrmode==="short"||state.qrmode==="zip") ? state.qrmode : "full";
+  }
+  function qrPayload(){ return qrMode()==="short" ? payloadShort() : payloadFull(); }
+
+  /* Elige el mayor nivel de correccion de errores que admita el contenido. */
+  function buildQR(payload, alnum, prefer){
+    try{ if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"]) qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"]; }catch(e){}
+    /* Se excluye el nivel L: la placa central del logotipo alcanza a un
+       patrón de alineación y a esa corrección el código deja de leerse. */
+    var levels=["H","Q","M"], best=null;
+    for(var i=0;i<levels.length;i++){
+      try{
+        var qr=qrcode(0,levels[i]);
+        if(alnum){ try{ qr.addData(payload,"Alphanumeric"); }catch(e2){ qr.addData(payload); } }
+        else { qr.addData(payload); }
+        qr.make();
+        var cand={qr:qr, ecc:levels[i], len:payload.length, n:qr.getModuleCount()};
+        /* prefer "size": el menor numero de modulos; a igualdad, la mayor
+           correccion de errores (los niveles se recorren de H a L). */
+        if(prefer!=="size") return cand;
+        if(!best || cand.n<best.n) best=cand;
+      }catch(e){}
+    }
+    return best;
+  }
+
+  /* Base45 (RFC 9285): 2 bytes -> 3 caracteres del juego alfanumerico del QR. */
+  var B45="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+  function b45enc(u8){
+    var o="",i,n;
+    for(i=0;i+1<u8.length;i+=2){
+      n=u8[i]*256+u8[i+1];
+      o+=B45.charAt(n%45); n=Math.floor(n/45);
+      o+=B45.charAt(n%45); n=Math.floor(n/45);
+      o+=B45.charAt(n);
+    }
+    if(i<u8.length){ n=u8[i]; o+=B45.charAt(n%45)+B45.charAt(Math.floor(n/45)); }
+    return o;
+  }
+  function b45dec(str){
+    var out=[],i,n;
+    for(i=0;i+2<str.length;i+=3){
+      n=B45.indexOf(str.charAt(i))+B45.indexOf(str.charAt(i+1))*45+B45.indexOf(str.charAt(i+2))*2025;
+      out.push(Math.floor(n/256), n%256);
+    }
+    if(i+1<str.length){
+      n=B45.indexOf(str.charAt(i))+B45.indexOf(str.charAt(i+1))*45;
+      out.push(n%256);
+    }
+    return new Uint8Array(out);
+  }
+  function deflateTxt(txt,cb){
+    try{
+      if(!window.CompressionStream||!window.Response||!window.TextEncoder||!window.Blob){cb(null);return;}
+      var b=new Blob([new TextEncoder().encode(txt)]);
+      new Response(b.stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()
+        .then(function(buf){cb(new Uint8Array(buf));}, function(){cb(null);});
+    }catch(e){ cb(null); }
+  }
+  function inflateTxt(u8,cb){
+    try{
+      if(!window.DecompressionStream||!window.Response||!window.Blob){cb(null);return;}
+      var b=new Blob([u8]);
+      new Response(b.stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()
+        .then(function(t){cb(t);}, function(){cb(null);});
+    }catch(e){ cb(null); }
+  }
+
+  /* Contenido del QR: texto integro si cabe; si no, el mismo texto comprimido. */
+  function preparePayload(cb){
+    var want=qrMode(), full=payloadFull();
+    function fallbackShort(tag){
+      var ps=payloadShort();
+      cb({payload:ps, mode:tag, built:buildQR(ps,true)});
+    }
+    function compress(nextIfFails){
+      deflateTxt(full,function(u8){
+        if(u8){
+          var pz="IDC-DECL-IA*Z45*"+b45enc(u8)+"*C:"+chkCode();
+          var bz=buildQR(pz,true);
+          if(bz){ cb({payload:pz, mode:"zip", built:bz}); return; }
+        }
+        nextIfFails();
+      });
+    }
+    if(want==="short"){ fallbackShort("short"); return; }
+    if(want==="zip"){
+      compress(function(){
+        var b=buildQR(full,false);
+        if(b) cb({payload:full, mode:"full", built:b}); else fallbackShort("short-fb");
+      });
+      return;
+    }
+    var b=buildQR(full,false);
+    if(b){ cb({payload:full, mode:"full", built:b}); return; }
+    compress(function(){ fallbackShort("short-fb"); });
+  }
+  function trim(s,n){s=String(s||"").replace(/\|/g,"/"); return s.length>n? s.slice(0,n):s;}
+  function checksum(s){var h=0; for(var i=0;i<s.length;i++){h=(h*31 + s.charCodeAt(i))>>>0;} return (h%100000).toString(36).toUpperCase();}
+
+  /* ---------- Sello de verificación (canvas) ---------- */
+  var SEAL_W=760, sealLogo=null, sealT=null;
+  var F_DISP='"Syne", ui-sans-serif, sans-serif';
+  var F_BODY='"DM Sans", ui-sans-serif, sans-serif';
+  var F_MONO='"DM Mono", ui-monospace, monospace';
+
+  function sealYear(){
+    var m=/^(\d{4})/.exec(cur().fecha||"");
+    return m? m[1] : String(new Date().getFullYear());
+  }
+  var sealLogoC=null;
+  function loadOne(sel,set,done){
+    var el=$(sel), src=el?el.getAttribute("src"):"";
+    if(!src){ set(false); done(); return; }
+    var im=new Image();
+    im.onload=function(){ set(im); done(); };
+    im.onerror=function(){ set(false); done(); };
+    im.src=src;
+  }
+  function loadSealLogo(cb){
+    if(sealLogo!==null && sealLogoC!==null){cb();return;}
+    var n=0; function tick(){ if(++n===2) cb(); }
+    if(sealLogo!==null) tick(); else loadOne("#mastLogo",function(v){sealLogo=v;},tick);
+    if(sealLogoC!==null) tick(); else loadOne("#printLogo",function(v){sealLogoC=v;},tick);
+  }
+  function fitFont(c,txt,maxW,start,min,fam,weight){
+    var px=start;
+    c.font=weight+" "+px+"px "+fam;
+    while(px>min && c.measureText(txt).width>maxW){px-=1; c.font=weight+" "+px+"px "+fam;}
+    return px;
+  }
+  function ls(c,v){ try{ if("letterSpacing" in c) c.letterSpacing=v; }catch(e){} }
+  var lastSeal=null, lastMM=110;
+  function makeSeal(cb){
+    loadSealLogo(function(){
+      preparePayload(function(res){ drawSeal(res); if(cb) cb(); });
+    });
+  }
+  function scheduleSeal(){
+    if(step!==6) return;
+    clearTimeout(sealT); sealT=setTimeout(makeSeal,220);
+  }
+
+  function drawSeal(res){
+    var cv=$("#sealCanvas"); if(!cv) return;
+    var d=cur(), S=SPECS[active];
+    var payload=res.payload, mode=res.mode, built=res.built;
+    var chk=chkCode();
+    var codeEl=$("#qrCode"); if(codeEl) codeEl.textContent="chk:"+chk;
+    var qr=built? built.qr : null;
+
+    var qsPre = (qr? qr.getModuleCount():41);
+    qsPre = qsPre<=45 ? 420 : (qsPre<=90 ? 490 : 560);
+    var R=2, W=SEAL_W, H=200+qsPre+220, p=26;
+    cv.width=W*R; cv.height=H*R;
+    var c=cv.getContext("2d"); if(!c) return;
+    c.setTransform(R,0,0,R,0,0);
+    var INK="#141416", MUT="#5b5b59", LINE="#dcdcd8", ACC=S.accent;
+
+    c.fillStyle="#ffffff"; c.fillRect(0,0,W,H);
+    c.fillStyle=ACC; c.fillRect(p,p,W-2*p,12);
+    c.strokeStyle=LINE; c.lineWidth=1; c.strokeRect(p+8.5,p+20.5,W-2*p-17,H-2*p-29);
+    c.strokeStyle=INK; c.lineWidth=2.5; c.strokeRect(p+1.25,p+1.25,W-2*p-2.5,H-2*p-2.5);
+
+    c.textAlign="center"; c.textBaseline="alphabetic";
+
+    var head = sealLogoC || sealLogo;
+    if(head){
+      var lr=head.naturalWidth/head.naturalHeight;
+      var lh = sealLogoC ? 46 : 42, lw=lh*lr;
+      if(lw>W-2*p-70){ lw=W-2*p-70; lh=lw/lr; }
+      c.drawImage(head,(W-lw)/2,52,lw,lh);
+    }
+
+    c.fillStyle=INK; ls(c,"1.6px");
+    fitFont(c,"DECLARACIÓN DE USO DE IA-GEN",W-2*p-80,27,17,F_DISP,"700");
+    c.fillText("DECLARACIÓN DE USO DE IA-GEN",W/2,138);
+    ls(c,"0px");
+
+    c.fillStyle=MUT; c.font="400 12.5px "+F_BODY;
+    c.fillText("Anexo 1 · Reglamento de Uso de IA en Trabajos Académicos",W/2,164);
+
+    c.fillStyle=LINE; c.fillRect(96,182,W-192,1);
+
+    var nMod=qr? qr.getModuleCount() : 41;
+    var qs = nMod<=45 ? 420 : (nMod<=90 ? 490 : 560);
+    var qx=(W-qs)/2, qy=200;
+    if(qr){
+      var n=nMod, mg=4, cell=Math.floor(qs/(n+2*mg)*R)/R;
+      var side=cell*n, ox=qx+Math.round((qs-side)/2), oy=qy+Math.round((qs-side)/2);
+      c.fillStyle="#ffffff"; c.fillRect(qx,qy,qs,qs);
+      c.fillStyle="#111111";
+      for(var r=0;r<n;r++){
+        for(var col=0;col<n;col++){
+          if(qr.isDark(r,col)) c.fillRect(ox+col*cell,oy+r*cell,cell,cell);
+        }
+      }
+      /* La placa central solo se dibuja si el nivel de correccion la tolera. */
+      /* La placa del logotipo se ajusta a la retícula de módulos: así ningún
+         módulo queda medio cubierto y el decodificador no lee valores ambiguos. */
+      var badge = {H:0.24, Q:0.20, M:0.14}[built?built.ecc:"H"] || 0.14;
+      if(sealLogo && badge){
+        var ratio=sealLogo.naturalWidth/sealLogo.naturalHeight;
+        var mw=Math.max(4, Math.round(n*badge));
+        var mh=Math.max(3, Math.round(mw/ratio) + Math.round(n*0.035));
+        var mx=Math.floor((n-mw)/2), my=Math.floor((n-mh)/2);
+        var bx=ox+mx*cell, by=oy+my*cell, bw=mw*cell, bh=mh*cell;
+        var px0=bx-cell, py0=by-cell, pw=bw+2*cell, ph=bh+2*cell;
+        var r0=Math.max(2, Math.round(cell*1.5));
+        c.fillStyle="#ffffff";
+        c.beginPath();
+        c.moveTo(px0+r0,py0);
+        c.arcTo(px0+pw,py0,px0+pw,py0+ph,r0);
+        c.arcTo(px0+pw,py0+ph,px0,py0+ph,r0);
+        c.arcTo(px0,py0+ph,px0,py0,r0);
+        c.arcTo(px0,py0,px0+pw,py0,r0);
+        c.closePath(); c.fill();
+        var gh2=Math.min(bh, bw/ratio), gw2=gh2*ratio;
+        c.drawImage(sealLogo, bx+(bw-gw2)/2, by+(bh-gh2)/2, gw2, gh2);
+      }
+    } else {
+      c.fillStyle=MUT; c.font="400 13px "+F_BODY;
+      c.fillText("Código QR no disponible en este navegador",W/2,qy+qs/2);
+    }
+
+    var yb=qy+qs;
+    var nombre=(d.firma||d.autor||"").trim() || "(pendiente de firma)";
+    c.fillStyle=INK;
+    fitFont(c,nombre,W-2*p-90,24,13,F_DISP,"700");
+    c.fillText(nombre,W/2,yb+48);
+
+    var nivel = d.aias && AIAS[d.aias] ? ("Nivel AIAS "+d.aias+" — "+AIAS[d.aias].nm) : "Nivel AIAS no declarado";
+    c.fillStyle=ACC; fitFont(c,nivel,W-2*p-90,14,10,F_BODY,"600");
+    c.fillText(nivel,W/2,yb+76);
+
+    var linea=S.name+(d.curso?(" · "+d.curso):"");
+    c.fillStyle=MUT; fitFont(c,linea,W-2*p-90,12.5,9,F_BODY,"400");
+    c.fillText(linea,W/2,yb+100);
+
+    c.fillStyle=INK; c.font="500 13px "+F_MONO;
+    c.fillText(sealYear()+"  ·  chk:"+chk,W/2,yb+128);
+
+    c.fillStyle=LINE; c.fillRect(96,yb+148,W-192,1);
+    c.fillStyle=MUT; c.font="400 10.5px "+F_BODY;
+    c.fillText("Instituto de Educación Superior Público «Diseño y Comunicación» — Jefatura de la Unidad de Investigación 2026",W/2,yb+172);
+
+    sealStats(built,mode,qs);
+    try{ lastSeal={url:cv.toDataURL("image/png"), mm:lastMM, chk:chk, mode:mode}; }catch(e){ lastSeal=null; }
+  }
+
+  /* Ficha técnica del código y tamaño mínimo de impresión. */
+  function sealStats(built,mode,qs){
+    var el=$("#sealStats"); if(!el) return;
+    if(!built){ el.textContent="No se pudo generar el código en este navegador."; return; }
+    var n=built.qr.getModuleCount(), ver=(n-17)/4;
+    var mmSello=Math.ceil(((n+8)*0.5)*(SEAL_W/qs)/5)*5; lastMM=mmSello;
+    var tipo = {"short":"resumen breve",
+                "short-fb":"resumen breve: el texto completo excede la capacidad del código",
+                "full":"declaración completa, legible al escanear",
+                "zip":"declaración completa comprimida, se lee con la herramienta de abajo"}[mode]||mode;
+    el.textContent="Versión "+ver+" · "+n+"×"+n+" módulos · corrección "+built.ecc+
+      " · "+built.len+" caracteres · "+tipo+" · imprimir desde "+mmSello+" mm de lado";
+  }
+
+  /* ---------- Certificado imprimible ---------- */
+  function buildCert(){
+    var el=$("#certSheet"); if(!el) return;
+    var d=cur(), S=SPECS[active];
+    var lvl=(d.aias && AIAS[d.aias]) ? d.aias : 0;
+    var A=lvl? AIAS[lvl] : null;
+    var logo=$("#printLogo") ? $("#printLogo").getAttribute("src") : "";
+    var nombre=(d.firma||d.autor||"").trim() || "—";
+
+    var fases=[]; d.phases.forEach(function(p,i){ if(p.on==="si") fases.push(PHASES[i]); });
+    var sinIA=[]; d.noai.forEach(function(x,i){ if(x) sinIA.push(NOAI[i]); });
+    var tools=d.tools.filter(function(t){return t.h;});
+    var herr=tools.length? tools.map(function(t){return esc(t.h)+(t.v?" ("+esc(t.v)+")":"");}).join("; ") : "Ninguna declarada";
+
+    var escala="";
+    for(var i=1;i<=5;i++){
+      escala+='<span class="'+(i===lvl?"on":"")+'"><b>'+i+'</b>'+esc(AIAS[i].nm)+'</span>';
+    }
+
+    var mm=Math.min(Math.max(lastSeal?lastSeal.mm:62, 52), 62);
+    var aparte = !!(lastSeal && lastSeal.mm>65);
+    var nota = aparte
+      ? 'Reproducido a escala. La versión a tamaño de lectura ('+lastSeal.mm+' mm) está en la página siguiente.'
+      : 'Escanee el código para leer la declaración registrada.';
+    var sello = lastSeal
+      ? '<div class="cert-seal" style="width:'+mm+'mm">'+
+        '<img src="'+lastSeal.url+'" alt="Sello de verificación">'+
+        '<span class="chk">chk:'+esc(lastSeal.chk)+'</span>'+
+        '<span class="note">'+nota+'</span></div>'
+      : '';
+    buildSealPage(aparte);
+
+    var filas=[
+      ["Especialidad", S.name],
+      ["Curso / Programa", d.curso||"—"],
+      ["Herramientas declaradas", herr],
+      ["Fases con uso de IA", fases.length? fases.join(", ") : "Ninguna"],
+      ["Actividades sin IA", sinIA.length? sinIA.join(", ") : "—"],
+      ["Verificación de fuentes", d.verificacion? "Descrita en la sección D" : "No descrita"],
+      ["Evidencia anexada", d.anexoRef||"—"],
+      ["Fecha de la declaración", d.fecha||"—"]
+    ];
+    var dl='<dl class="cert-data">';
+    filas.forEach(function(r){ dl+='<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'; });
+    dl+='</dl>';
+
+    el.innerHTML =
+      '<div class="cert-frame"><div class="cert-bar"></div><div class="cert-body">'+
+        '<div class="cert-head">'+
+          (logo?'<img class="cert-logo" src="'+logo+'" alt="idc diseño &amp; comunicación">':'')+
+          '<p class="cert-org">Instituto de Educación Superior Público «Diseño y Comunicación» · Jefatura de la Unidad de Investigación 2026</p>'+
+          '<h1>Certificado de declaración de uso de inteligencia artificial</h1>'+
+          '<p class="cert-sub">Anexo 1 · Reglamento de Uso de IA en Trabajos Académicos</p>'+
+        '</div>'+
+        '<p class="cert-lead">Se deja constancia de que <b>'+esc(nombre)+'</b> presentó la declaración de uso de inteligencia artificial generativa correspondiente al trabajo <b>'+esc(d.trabajo||"—")+'</b>, de la especialidad de <b>'+esc(S.name)+'</b>, y declaró el siguiente nivel de la escala AIAS:</p>'+
+        '<div class="cert-level">'+
+          '<div class="cert-level-num"><span>Nivel AIAS</span><b>'+(lvl||"—")+'</b></div>'+
+          '<div class="cert-level-txt"><h2>'+(A?esc(A.nm):"No declarado")+'</h2>'+
+            '<p>'+(A?esc(A.d):"El trabajo no consigna un nivel de la escala AIAS.")+'</p>'+
+            '<p class="cond">'+(A?esc(A.cond):"")+'</p></div>'+
+        '</div>'+
+        '<div class="cert-scale">'+escala+'</div>'+
+        '<div class="cert-cols">'+dl+sello+'</div>'+
+        '<div class="cert-sign">'+
+          '<div class="who"><div class="line"></div><p><b>'+esc(nombre)+'</b><br>'+
+            '<span class="rol">Firma del autor · '+esc(d.fecha||"")+'</span></p></div>'+
+          '<div class="who"><div class="line"></div><p><b>&nbsp;</b><br>'+
+            '<span class="rol">Docente responsable · visto bueno</span></p></div>'+
+        '</div>'+
+        '<p class="cert-note">Documento generado a partir de los datos consignados por el propio autor en el Anexo 1. Registra la declaración presentada; no constituye una validación institucional del contenido del trabajo ni una verificación externa del uso de inteligencia artificial. La responsabilidad sobre el contenido final corresponde a quien firma.</p>'+
+      '</div></div>';
+  }
+
+  function buildSealPage(activa){
+    var sp=$("#sealPage"); if(!sp) return;
+    if(!activa || !lastSeal){ sp.hidden=true; sp.innerHTML=""; return; }
+    var d=cur();
+    sp.hidden=false;
+    sp.innerHTML='<div class="sealpage-in">'+
+      '<h2>Sello de verificación de la declaración de uso de IA</h2>'+
+      '<p>Anexo del trabajo «'+esc(d.trabajo||"—")+'». El código contiene la declaración registrada. '+
+      'Reproducir a '+lastSeal.mm+' mm de lado o más para que siga siendo legible; no reducir.</p>'+
+      '<img style="width:'+lastSeal.mm+'mm" src="'+lastSeal.url+'" alt="Sello de verificación">'+
+      '<p class="cap">Código de control chk:'+esc(lastSeal.chk)+'</p></div>';
+  }
+
+  function printDoc(soloCert){
+    makeSeal(function(){
+      buildCert();
+      if(soloCert) document.body.classList.add("only-cert");
+      setTimeout(function(){
+        window.print();
+        setTimeout(function(){ document.body.classList.remove("only-cert"); },400);
+      },150);
+    });
+  }
+
+  function slug(t){
+    t=String(t||"").normalize? String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"") : String(t||"");
+    return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40) || "declaracion";
+  }
+  function downloadSeal(btn){
+    var cv=$("#sealCanvas"); if(!cv) return;
+    var d=cur();
+    var name="sello-ia-gen-"+slug(d.firma||d.autor)+"-"+sealYear()+".png";
+    function grab(url,revoke){
+      var a=document.createElement("a"); a.href=url; a.download=name;
+      document.body.appendChild(a); a.click(); a.remove();
+      if(revoke) setTimeout(function(){URL.revokeObjectURL(url);},1500);
+      if(btn) toast(btn,"Descargado");
+    }
+    if(cv.toBlob){ cv.toBlob(function(b){ if(b) grab(URL.createObjectURL(b),true); },"image/png"); }
+    else { grab(cv.toDataURL("image/png"),false); }
+  }
+
+  /* ---------- Actions ---------- */
+  function bindActions(){
+    $("#addTool").onclick=function(){cur().tools.push({h:"",v:"",f:""}); save(); renderTools();};
+    $("#btnPrint").onclick=function(){ printDoc(false); };
+    var bc=$("#btnCert"); if(bc) bc.onclick=function(){ printDoc(true); };
+    $("#btnCopy").onclick=function(){
+      var t=summaryText();
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast(this,"Copiado");}.bind(this));}
+      else {var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();}
+    };
+    $("#btnMail").onclick=function(){
+      var d=cur();
+      var subj="Declaración de Uso de IA — "+SPECS[active].name+" — "+(d.trabajo||"(sin título)");
+      var body=summaryText()+"\n\n[Enviado desde el formulario de la Jefatura de la Unidad de Investigación 2026 — IDC]";
+      window.location.href="mailto:c12139@utp.edu.pe?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    };
+    $("#btnJson").onclick=function(){
+      var payload={especialidad:active, exportado:new Date().toISOString(), datos:cur()};
+      var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+      a.download="declaracion-ia-"+active+".json"; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $("#btnLoad").onclick=function(){$("#fileJson").click();};
+    $("#fileJson").onchange=function(e){
+      var file=e.target.files[0]; if(!file)return;
+      var rd=new FileReader();
+      rd.onload=function(){
+        try{
+          var o=JSON.parse(rd.result); var data=o.datos||o;
+          if(o.especialidad && SPECS[o.especialidad]) active=o.especialidad;
+          state.data[active]=Object.assign(blank(), data);
+          state.active=active; save(); fullRender(); setStep(0);
+        }catch(err){ alert("Archivo no válido."); }
+      };
+      rd.readAsText(file); e.target.value="";
+    };
+    $("#btnReset").onclick=function(){
+      if(confirm("¿Vaciar el borrador de "+SPECS[active].name+"? Esta acción no se puede deshacer.")){
+        state.data[active]=blank(); save(); fullRender(); setStep(0);
+      }
+    };
+  }
+  function paintQrMode(){
+    $$("[data-qrmode]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-qrmode")===qrMode() ? "true":"false");
+    });
+  }
+  function bindSeal(){
+    var b1=$("#btnSealPng"), b2=$("#btnSealRefresh");
+    if(b1) b1.onclick=function(){ downloadSeal(b1); };
+    if(b2) b2.onclick=function(){ makeSeal(); toast(b2,"Actualizado"); };
+    $$("[data-qrmode]").forEach(function(b){
+      b.onclick=function(){ state.qrmode=b.getAttribute("data-qrmode"); save(); paintQrMode(); makeSeal(); };
+    });
+    paintQrMode();
+    var br=$("#btnQrRead");
+    if(br) br.onclick=function(){
+      var inp=($("#qrIn").value||"").trim(), out=$("#qrOut");
+      out.hidden=false;
+      if(!inp){ out.textContent="Pegue el contenido escaneado."; return; }
+      if(inp.indexOf("*Z45*")<0){ out.textContent=inp; return; }
+      var body=inp.split("*Z45*")[1].split("*C:")[0];
+      out.textContent="Descomprimiendo…";
+      inflateTxt(b45dec(body),function(t){
+        out.textContent = t || "No se pudo descomprimir: el navegador no admite deflate o el texto está incompleto.";
+      });
+    };
+  }
+  function toast(btn,msg){var o=btn.textContent; btn.textContent=msg; setTimeout(function(){btn.textContent=o;},1200);}
+
+  /* ---------- Tab wiring (ARIA roving) ---------- */
+  function wireTablist(sel, onSelect){
+    var tabs=$$(sel+" [role=tab]");
+    tabs.forEach(function(t,i){
+      t.addEventListener("click", function(){onSelect(t,i,tabs);});
+      t.addEventListener("keydown", function(e){
+        var idx=i;
+        if(e.key==="ArrowRight"||e.key==="ArrowDown"){idx=(i+1)%tabs.length;}
+        else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){idx=(i-1+tabs.length)%tabs.length;}
+        else if(e.key==="Home"){idx=0;} else if(e.key==="End"){idx=tabs.length-1;} else return;
+        e.preventDefault(); tabs[idx].focus(); onSelect(tabs[idx],idx,tabs);
+      });
+    });
+  }
+
+  function selectSpec(tab){
+    active=tab.getAttribute("data-spec"); state.active=active;
+    $$(".spec-tab").forEach(function(t){var on=(t===tab); t.setAttribute("aria-selected",on?"true":"false"); t.tabIndex=on?0:-1;});
+    save(); applyTheme(); fullRender(); setStep(0);
+  }
+
+  /* ---------- Diálogo: significado de las fases por carrera ---------- */
+  var meanSpec=null;
+  function renderMean(){
+    var k=meanSpec||active, tabs=$("#meanTabs"), body=$("#meanBody");
+    if(!tabs||!body) return;
+    tabs.innerHTML="";
+    Object.keys(SPECS).forEach(function(sp){
+      var b=document.createElement("button");
+      b.type="button"; b.style.setProperty("--c",SPECS[sp].accent);
+      b.setAttribute("aria-pressed", sp===k?"true":"false");
+      b.innerHTML='<i></i>'+SPECS[sp].name;
+      b.onclick=function(){ meanSpec=sp; renderMean(); };
+      tabs.appendChild(b);
+    });
+    var html="";
+    PHASES.forEach(function(nm,i){
+      var m=PHASE_MEAN[nm]; if(!m) return;
+      html+='<div class="mean-row"><h3>'+nm+'<span>fase '+(i+1)+'</span></h3>'+
+        '<p class="gen">'+m.gen+'</p>'+
+        '<p class="car"><b>En '+SPECS[k].name+':</b> '+(m[k]||"—")+'</p></div>';
+    });
+    body.innerHTML=html;
+  }
+  function openMean(){
+    meanSpec=active; renderMean();
+    var md=$("#meanModal"); if(!md) return;
+    md.hidden=false;
+    document.body.style.overflow="hidden";
+    var x=md.querySelector(".modal-x"); if(x) x.focus();
+  }
+  function closeMean(){
+    var md=$("#meanModal"); if(!md) return;
+    md.hidden=true; document.body.style.overflow="";
+    var b=$("#btnPhaseMean"); if(b) b.focus();
+  }
+  function bindMean(){
+    var b=$("#btnPhaseMean"); if(b) b.onclick=openMean;
+    var md=$("#meanModal"); if(!md) return;
+    $$("[data-close]",md).forEach(function(el){ el.onclick=closeMean; });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="Escape" && !md.hidden) closeMean();
+    });
+  }
+
+  function renderDemoButtons(){
+    var box=$("#demoRow"); if(!box) return;
+    box.innerHTML="";
+    Object.keys(SPECS).forEach(function(k){
+      if(!DEMO_DATA[k]) return;
+      var b=document.createElement("button");
+      b.type="button"; b.className="demo-btn";
+      b.style.setProperty("--c", SPECS[k].accent);
+      b.innerHTML='<i></i>'+SPECS[k].name;
+      b.onclick=function(){ loadDemo(k); };
+      box.appendChild(b);
+    });
+  }
+  function loadDemo(k){
+    if(!DEMO_DATA[k] || !SPECS[k]) return;
+    var previo=state.data[k];
+    var vacio=!previo || (!previo.trabajo && !previo.autor && !previo.firma);
+    if(!vacio && !confirm("Se reemplazarán los datos de "+SPECS[k].name+" por el ejemplo. ¿Continuar?")) return;
+    state.data[k]=Object.assign(blank(), JSON.parse(JSON.stringify(DEMO_DATA[k])));
+    active=k; state.active=k;
+    $$(".spec-tab").forEach(function(t){
+      var on=(t.getAttribute("data-spec")===k);
+      t.setAttribute("aria-selected", on?"true":"false"); t.tabIndex=on?0:-1;
+    });
+    save(); fullRender(); setStep(6);
+  }
+
+  function fullRender(){
+    applyTheme(); renderTools(); renderPhases(); renderNoai(); fillFields(); updateSummary();
+  }
+
+  function init(){
+    // AIAS buttons
+    $$(".aias-seg").forEach(function(b){
+      b.onclick=function(){var v=+b.getAttribute("data-aias"); var d=cur(); d.aias=(d.aias===v?0:v); paintAias(); save(); updateSummary();};
+    });
+    // pager buttons
+    $$("[data-goto]").forEach(function(b){b.onclick=function(){setStep(+b.getAttribute("data-goto"));};});
+    if(DEMO && SPECS[DEMO.esp]){
+      var mn=document.querySelector("main.wrap"), ref=mn?mn.querySelector(".intro"):null;
+      if(mn && ref){
+        var bn=document.createElement("div");
+        bn.className="demo-banner";
+        bn.innerHTML='<b>Ejemplo de demostración · '+SPECS[DEMO.esp].name+'.</b> '+
+          'Declaración ficticia, completa en las secciones A a E, para revisar el formulario y el sello. '+
+          'Puede editarla: se guarda en un espacio propio, separado del borrador real del formulario en blanco.';
+        mn.insertBefore(bn, ref);
+      }
+    }
+    bindFields(); bindActions(); bindSeal(); bindMean(); renderDemoButtons();
+    wireTablist(".spec-tabs", selectSpec);
+    wireTablist("#stepper", function(t){setStep(+t.getAttribute("data-step"));});
+    // set active spec tab
+    var st=$('.spec-tab[data-spec="'+active+'"]'); if(st){st.setAttribute("aria-selected","true"); st.tabIndex=0;}
+    // default date if empty
+    if(!cur().fecha){cur().fecha=new Date().toISOString().slice(0,10);}
+    fullRender(); setStep(0);
+    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+      document.fonts.ready.then(function(){ if(step===6) makeSeal(); });
+    }
+  }
+
+  if(document.readyState!=="loading") init(); else document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
